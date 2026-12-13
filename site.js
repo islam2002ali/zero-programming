@@ -165,6 +165,7 @@
     var h = document.querySelector("header.top");
     if (!h) return;
     document.documentElement.style.setProperty("--hh", h.offsetHeight + "px");
+    document.documentElement.style.scrollPaddingTop = (h.offsetHeight + 12) + "px";
   }
 
   function init() {
@@ -176,7 +177,13 @@
     setHeaderHeight();
     window.addEventListener("resize", setHeaderHeight);
     window.addEventListener("load", setHeaderHeight);
-    setTimeout(setHeaderHeight, 300);
+    setTimeout(function () {
+      setHeaderHeight();
+      if (location.hash) {
+        var t = document.querySelector(location.hash);
+        if (t) t.scrollIntoView();
+      }
+    }, 300);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
