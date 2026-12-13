@@ -135,6 +135,12 @@
   function buildToc() {
     var toc = document.getElementById("toc");
     if (!toc) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "tocbtn";
+    btn.textContent = "محتويات الصفحة";
+    btn.addEventListener("click", function () { toc.classList.toggle("open"); });
+    toc.parentNode.insertBefore(btn, toc);
     var heads = document.querySelectorAll("main h2[id]");
     if (!heads.length) { toc.style.display = "none"; return; }
     var html = '<div class="toctitle">محتويات الصفحة</div><ul>';
@@ -155,12 +161,22 @@
   }
 
   /* ---------- تشغيل ---------- */
+  function setHeaderHeight() {
+    var h = document.querySelector("header.top");
+    if (!h) return;
+    document.documentElement.style.setProperty("--hh", h.offsetHeight + "px");
+  }
+
   function init() {
     buildHeaderTools();
     applyTheme((function () { try { return localStorage.getItem(THEME_KEY) || "light"; } catch (e) { return "light"; } })());
     addCopyButtons();
     addProgress();
     buildToc();
+    setHeaderHeight();
+    window.addEventListener("resize", setHeaderHeight);
+    window.addEventListener("load", setHeaderHeight);
+    setTimeout(setHeaderHeight, 300);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
