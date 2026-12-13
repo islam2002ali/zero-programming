@@ -143,9 +143,11 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 @media (max-width:900px){
   main.withtoc{display:block}
   aside.toc{position:static;max-height:none;margin-bottom:16px}
-  .htools{width:100%;margin-top:6px;min-width:0}
+  .top-inner{display:grid;grid-template-columns:1fr auto;gap:6px;padding:8px 0}
+  .logo{grid-column:1;grid-row:1}
+  .htools{grid-column:1/-1;grid-row:2;width:100%;margin:0;min-width:0}
+  nav.mainnav{grid-column:1/-1;grid-row:3;width:100%}
   #searchBox{flex:1 1 auto;width:100%;min-width:0}
-  nav.mainnav{flex:1 1 100%;order:3}
 }
 </style>
 </head>
