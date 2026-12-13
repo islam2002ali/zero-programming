@@ -18,13 +18,26 @@
   function buildHeaderTools() {
     var nav = document.querySelector("nav.mainnav");
     if (!nav) return;
-    var box = document.createElement("div");
-    box.className = "htools";
-    box.innerHTML =
-      '<input id="searchBox" type="search" placeholder="دوّر في الموقع…" aria-label="بحث">' +
-      '<button id="themeBtn" type="button" class="tbtn">☾ ليلي</button>' +
-      '<div id="searchOut" class="searchout" hidden></div>';
-    nav.parentNode.insertBefore(box, nav.nextSibling);
+
+    var search = document.createElement("div");
+    search.className = "hsearch";
+    search.innerHTML = '<input id="searchBox" type="search" placeholder="دوّر في الموقع…" aria-label="بحث">' +
+                       '<div id="searchOut" class="searchout" hidden></div>';
+
+    var acts = document.createElement("div");
+    acts.className = "hactions";
+    acts.innerHTML = '<button id="menuBtn" type="button" class="tbtn menu-btn" aria-label="القائمة">☰</button>' +
+                     '<button id="themeBtn" type="button" class="tbtn">☾ ليلي</button>';
+
+    nav.parentNode.insertBefore(search, nav);
+    nav.parentNode.insertBefore(acts, nav.nextSibling);
+
+    document.getElementById("menuBtn").addEventListener("click", function () {
+      document.body.classList.toggle("menu-open");
+    });
+    nav.addEventListener("click", function (e) {
+      if (e.target.tagName === "A") document.body.classList.remove("menu-open");
+    });
 
     document.getElementById("themeBtn").addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -55,7 +68,7 @@
     input.addEventListener("input", function () { render(input.value); });
     input.addEventListener("focus", function () { if (input.value) render(input.value); });
     document.addEventListener("click", function (e) {
-      if (!box.contains(e.target)) out.hidden = true;
+      if (!search.contains(e.target)) out.hidden = true;
     });
   }
 

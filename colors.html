@@ -155,6 +155,26 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
   #searchBox{flex:1 1 auto;width:100%;min-width:0}
 }
 
+/* ===== هيدر جديد: بحث + قائمة ===== */
+.top-inner{display:flex;align-items:center;gap:10px;padding:9px 0;flex-wrap:nowrap}
+nav.mainnav{min-width:0}
+.hsearch{position:relative;flex:none}
+.hactions{display:flex;gap:6px;align-items:center;flex:none}
+.menu-btn{display:none;font-size:17px;line-height:1;padding:5px 11px}
+@media (max-width:900px){
+  .top-inner{display:grid;grid-template-columns:1fr auto;grid-template-areas:"logo acts" "search search" "nav nav";gap:6px;padding:8px 0}
+  .logo{grid-area:logo;width:auto}
+  .hactions{grid-area:acts}
+  .hsearch{grid-area:search;width:100%}
+  .hsearch #searchBox{width:100%}
+  .menu-btn{display:inline-flex}
+  nav.mainnav{grid-area:nav;display:none;flex-direction:column;align-items:stretch;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:var(--shadow)}
+  body.menu-open nav.mainnav{display:flex}
+  nav.mainnav a{padding:9px 12px;font-size:16px;border-radius:8px}
+  body{padding-top:var(--hh,104px)}
+}
+
+
 /* ===== تثبيت الهيدر (قواعد نهائية) ===== */
 header.top{position:fixed;top:0;inset-inline:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
 body{padding-top:var(--hh,120px)}
@@ -332,7 +352,7 @@ body { color: #17202e; background: #f6f7fb; }
     <p>المصادر التقنية: MDN وW3Schools والتوثيق الرسمي لكل لغة. آخر تحديث: ديسمبر 2026.</p>
   </div>
 </footer>
-<script src="site.js?v=1797198200" defer></script>
-<script src="search-index.js?v=1797198200" defer></script>
+<script src="site.js?v=1797198345" defer></script>
+<script src="search-index.js?v=1797198345" defer></script>
 </body>
 </html>
