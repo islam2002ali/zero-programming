@@ -154,6 +154,20 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
   nav.mainnav a{font-size:14.5px;padding:5px 9px}
   #searchBox{flex:1 1 auto;width:100%;min-width:0}
 }
+
+/* ===== تثبيت الهيدر (قواعد نهائية) ===== */
+header.top{position:fixed;top:0;inset-inline:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+body{padding-top:var(--hh,120px)}
+html[data-theme="dark"] header.top{background:#0b1020;border-bottom-color:#243149}
+html[data-theme="dark"] .logo{color:#f2f6ff}
+section.block,h2,details.lesson{scroll-margin-top:calc(var(--hh,120px) + 12px)}
+@media (max-width:900px){.top-inner{display:grid;grid-template-columns:1fr auto;gap:5px;padding:7px 0}
+  .logo{grid-column:1;grid-row:1}.htools{grid-column:1/-1;grid-row:2;width:100%;margin:0;min-width:0}
+  nav.mainnav{grid-column:1/-1;grid-row:3;width:100%;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+  nav.mainnav a{font-size:14.5px;padding:5px 9px}
+  #searchBox{flex:1 1 auto;width:100%;min-width:0}
+  main.withtoc{display:block}aside.toc{display:none;position:static;max-height:none;margin-bottom:16px}
+  aside.toc.open{display:block}.tocbtn{display:inline-flex}}
 </style>
 </head>
 <body>
@@ -407,7 +421,7 @@ let زرار = document.querySelector("#زر");
     <p>المصادر التقنية: MDN وW3Schools والتوثيق الرسمي لكل لغة. آخر تحديث: ديسمبر 2026.</p>
   </div>
 </footer>
-<script src="site.js?v=1797197902" defer></script>
-<script src="search-index.js?v=1797197902" defer></script>
+<script src="site.js?v=1797198014" defer></script>
+<script src="search-index.js?v=1797198014" defer></script>
 </body>
 </html>
