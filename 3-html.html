@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML من الزيرو | الزيرو</title>
+<meta name="description" content="مسار HTML للمبتدئين بالعربي: ست دروس من أول وسم لحد صفحة كاملة، بأمثلة وكود وأخطاء شائعة.">
+<style>
+:root{
+  --bg:#f6f7fb; --panel:#fff; --ink:#17202e; --muted:#5b6577; --line:#e3e7ef;
+  --brand:#1d4ed8; --brand-soft:#e8eefc; --accent:#0f766e; --accent-soft:#e3f4f1;
+  --warn:#b45309; --warn-soft:#fdf3e3; --code-bg:#0e1424; --code-ink:#e6ebf5;
+  --r:14px; --shadow:0 1px 2px rgba(20,30,50,.05),0 8px 24px rgba(20,30,50,.05);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,"Noto Sans Arabic","DejaVu Sans",Arial,sans-serif;
+  font-size:18px;line-height:1.85;-webkit-text-size-adjust:100%}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(960px,100% - 28px);margin-inline:auto}
+header.top{position:sticky;top:0;z-index:20;background:#f6f7fb;border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;gap:12px;padding:9px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;color:var(--ink);white-space:nowrap}
+.logo:hover{text-decoration:none}
+.logo .mark{width:32px;height:32px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:16px}
+nav.mainnav{display:flex;gap:3px;overflow-x:auto;flex:1}
+nav.mainnav a{padding:6px 10px;border-radius:8px;color:var(--muted);font-size:15.5px;white-space:nowrap;font-weight:600}
+nav.mainnav a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.hero{padding:40px 0 24px}
+.eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:99px;padding:3px 13px;font-size:15px;font-weight:700;margin-bottom:12px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.4;margin:0 0 12px;font-weight:800}
+.lead{font-size:18.5px;color:var(--muted);max-width:64ch;margin:0 0 20px}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 20px;border-radius:10px;font-weight:700;font-size:16.5px;border:1px solid transparent}
+.btn:hover{text-decoration:none}
+.btn.primary{background:var(--brand);color:#fff}
+.btn.ghost{background:var(--panel);color:var(--ink);border-color:var(--line)}
+section.block{padding:30px 0;scroll-margin-top:70px}
+section.block+section.block{border-top:1px solid var(--line)}
+h2{font-size:clamp(22px,3.4vw,28px);margin:0 0 6px;font-weight:800;line-height:1.5;scroll-margin-top:70px}
+h3{font-size:20px;margin:22px 0 8px;font-weight:800}
+.sub{color:var(--muted);margin:0 0 18px}
+p{margin:0 0 13px}
+ul,ol{padding-inline-start:22px;margin:0 0 15px}
+li{margin-bottom:6px}
+.grid{display:grid;gap:12px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid.three{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 5px;font-size:18.5px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+a.card{color:inherit;display:block}
+a.card:hover{text-decoration:none;border-color:#bcc9e4}
+.tag{display:inline-block;font-size:13.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:1px 8px;margin-bottom:6px}
+pre{direction:ltr;text-align:left;background:var(--code-bg);color:var(--code-ink);border-radius:11px;padding:14px 16px;overflow-x:auto;
+  font-family:Consolas,"SF Mono",Menlo,"Courier New",monospace;font-size:14.5px;line-height:1.7;margin:0 0 15px}
+code{font-family:Consolas,"SF Mono",Menlo,"Courier New",monospace;font-size:.9em;background:#eef1f7;border-radius:5px;padding:1px 5px;direction:ltr;display:inline-block}
+pre code{background:none;padding:0;display:inline;color:inherit}
+details.lesson{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:0;margin-bottom:14px;box-shadow:var(--shadow)}
+details.lesson>summary{cursor:pointer;padding:15px 18px;font-weight:800;font-size:19px;list-style:none;display:flex;gap:11px;align-items:center}
+details.lesson>summary::-webkit-details-marker{display:none}
+details.lesson>summary::after{content:"+";margin-inline-start:auto;color:var(--brand);font-size:22px;font-weight:800;line-height:1}
+details.lesson[open]>summary::after{content:"–"}
+details.lesson[open]>summary{border-bottom:1px solid var(--line)}
+.num{flex:none;width:34px;height:34px;border-radius:9px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:16px;font-weight:800}
+.body{padding:16px 18px 6px}
+h4{font-size:17.5px;margin:18px 0 6px;font-weight:800;color:var(--accent)}
+.note,.warn,.try{border-radius:11px;padding:11px 15px;margin:0 0 15px;font-size:16px}
+.note{background:var(--brand-soft);border:1px solid #d3dffa}
+.warn{background:var(--warn-soft);border:1px solid #f3ddb6}
+.try{background:var(--accent-soft);border:1px solid #c7e7e0}
+.checklist{list-style:none;padding:0}
+.checklist li{padding-inline-start:26px;position:relative}
+.checklist li::before{content:"✓";position:absolute;inset-inline-start:0;color:var(--accent);font-weight:800}
+.stage{display:grid;grid-template-columns:60px 1fr;gap:14px;padding:16px 0;border-bottom:1px dashed var(--line)}
+.stage:last-child{border-bottom:0}
+.stage .badge{width:54px;height:54px;border-radius:13px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;text-align:center;line-height:1.25}
+.stage h3{margin:0 0 3px}
+.time{font-size:14px;color:var(--muted);font-weight:700;margin-bottom:5px}
+.tablewrap{overflow-x:auto;margin-bottom:16px}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:11px;overflow:hidden;font-size:16px}
+th,td{padding:9px 12px;text-align:start;border-bottom:1px solid var(--line)}
+th{background:#f0f3fa;font-weight:800;font-size:15px}
+tr:last-child td{border-bottom:0}
+footer{border-top:1px solid var(--line);margin-top:34px;padding:22px 0 36px;color:var(--muted);font-size:15.5px}
+footer a{font-weight:700}
+@media (max-width:620px){
+  body{font-size:17px}
+  .stage{grid-template-columns:46px 1fr;gap:11px}
+  .stage .badge{width:44px;height:44px;font-size:12.5px}
+  .hero{padding:26px 0 18px}
+  pre{font-size:13.5px;padding:12px}
+  .body{padding:14px 14px 4px}
+  details.lesson>summary{padding:13px 14px;font-size:17.5px}
+}
+
+/* ===== إضافات: بحث، وضع ليلي، تقدم، فهرس ===== */
+.htools{display:flex;gap:6px;align-items:center;position:relative;margin-inline-start:auto}
+#searchBox{width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-family:inherit;font-size:14.5px}
+#searchBox:focus{outline:2px solid var(--brand-soft);border-color:#bcc9e4}
+.tbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:5px 10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.searchout{position:absolute;top:40px;inset-inline-end:0;width:min(340px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.14);z-index:60;overflow:hidden}
+.searchout a{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:14.5px}
+.searchout a:last-child{border-bottom:0}
+.searchout a b{display:block;font-size:15px}
+.searchout a span{color:var(--muted);font-size:12.5px}
+.searchout a:hover{background:var(--brand-soft);text-decoration:none}
+.nores{padding:10px 12px;color:var(--muted);font-size:14px}
+.prewrap{position:relative;margin:0 0 15px}
+.prewrap pre{margin:0}
+.copybtn{position:absolute;top:8px;inset-inline-start:8px;background:#243149;color:#dbe4f5;border:1px solid #34435f;border-radius:7px;font-size:12.5px;padding:3px 9px;cursor:pointer;font-family:inherit}
+.copybtn:hover{background:#2f3f5c}
+.done{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-inline-start:8px;flex:none}
+.done.is-done{background:var(--accent-soft);color:var(--accent);border-color:#b6e0d8}
+#progress{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:700;color:var(--accent)}
+.pbar{display:inline-block;width:130px;height:9px;background:#dbe4f2;border-radius:99px;overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--accent)}
+main.withtoc{display:grid;grid-template-columns:232px minmax(0,1fr);gap:26px;align-items:start}
+aside.toc{position:sticky;top:74px;max-height:calc(100vh - 96px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.toctitle{font-weight:800;margin-bottom:6px;font-size:15px}
+aside.toc ul{list-style:none;padding:0;margin:0}
+aside.toc li{margin:0 0 3px}
+aside.toc a{display:block;padding:4px 8px;border-radius:7px;color:var(--muted);font-size:14px}
+aside.toc a.on{background:var(--brand-soft);color:var(--brand);font-weight:700}
+aside.toc a:hover{text-decoration:none;color:var(--brand)}
+details.sol{background:#f3f6fc;border:1px solid #dbe4f2;border-radius:11px;padding:10px 14px;margin:0 0 14px}
+details.sol summary{font-weight:800;cursor:pointer;font-size:16px}
+details.sol pre{margin:10px 0 0}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.ex h3{margin:0 0 4px;font-size:18px}
+html[data-theme="dark"]{--bg:#0b1020;--panel:#151d33;--ink:#e6ebf5;--muted:#93a3bd;--line:#243149;--brand:#7aa2ff;--brand-soft:#1b2742;--accent:#4ecdc4;--accent-soft:#122a2c;--warn:#f0b267;--warn-soft:#2a2113;--code-bg:#0a0f1c;--code-ink:#dbe4f5}
+html[data-theme="dark"] pre{background:var(--code-bg)}
+html[data-theme="dark"] code{background:#1d2740;color:#dbe4f5}
+html[data-theme="dark"] table{background:var(--panel)}
+html[data-theme="dark"] th{background:#1b2742}
+html[data-theme="dark"] details.sol{background:#141d31;border-color:#243149}
+html[data-theme="dark"] .searchout,html[data-theme="dark"] .card,html[data-theme="dark"] .lesson,html[data-theme="dark"] details.lesson,html[data-theme="dark"] aside.toc,html[data-theme="dark"] .ex{background:var(--panel)}
+html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
+@media (max-width:900px){
+  main.withtoc{display:block}
+  aside.toc{position:static;max-height:none;margin-bottom:16px}
+  .htools{width:100%;margin-top:6px}
+  #searchBox{flex:1;width:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="logo" href="index.html"><span class="mark">0</span> الزيرو</a>
+    <nav class="mainnav"><a href="start.html">ابدأ من هنا</a><a href="index.html">البداية</a><a href="html.html" class="active">HTML</a><a href="css.html">CSS</a><a href="js.html">JavaScript</a><a href="colors.html">الألوان</a><a href="languages.html">اللغات</a><a href="tools.html">الأدوات</a><a href="projects.html">مشاريع</a></nav>
+  </div>
+</header>
+<main class="wrap withtoc">
+<aside id="toc" class="toc"></aside>
+<section class="hero"><span class="eyebrow">المسار الأول · 6 دروس · من ساعة لساعتين</span><h1>HTML من الزيرو</h1><p class="lead">HTML هي اللغة اللي بتبني بيها هيكل أي صفحة ويب: العنوان فين، الفقرة فين، الصورة فين، الزرار فين.<div id="progress"></div></p><div class="btnrow"><a class="btn primary" href="#html">ابدأ الدرس الأول</a><a class="btn ghost" href="css.html">بعدها: CSS</a></div></section><section class="block" id="html">
+    <h2>HTML من الزيرو</h2>
+    <p class="sub">6 دروس. HTML هي اللي بتبني بيها هيكل أي صفحة: العنوان فين، الفقرة فين، الصورة فين. دوس على أي درس يفتح.</p>
+
+    <details class="lesson" open>
+      <summary><span class="num">1</span> HTML إيه هي، وإزاي تكتب أول صفحة</summary>
+      <div class="body">
+        <p>كل صفحة ويب ملف نصي اسمه <code>index.html</code>، فيه كلام محاط بحاجات اسمها <strong>وسوم (Tags)</strong>.
+          الوسم بيفتح وبينقفل، واللي بينهم هو المحتوى:</p>
+        <pre><code>&lt;p&gt;ده كلام هيظهر في الصفحة&lt;/p&gt;</code></pre>
+        <p><code>&lt;p&gt;</code> وسم الفتح، <code>&lt;/p&gt;</code> وسم الإغلاق، والفرق بينهم الشرطة المايلة.
+          <code>p</code> اختصار <em>paragraph</em> يعني فقرة. الوسم + المحتوى + وسم الإغلاق = <strong>عنصر</strong>.</p>
+
+        <h4>الهيكل اللي كل صفحة لازم يبقى فيه</h4>
+        <p>افتح أي محرر نصوص، واكتب اللي تحت بالظبط، واحفظه باسم <code>index.html</code>:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحتي الأولى&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلًا بيكم في صفحتي&lt;/h1&gt;
+  &lt;p&gt;دي أول صفحة أكتبها بإيدي.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+        <p>سطر سطر:</p>
+        <ul>
+          <li><code>&lt;!DOCTYPE html&gt;</code> بيقول للمتصفح: دي صفحة HTML حديثة.</li>
+          <li><code>&lt;html&gt;</code> الغلاف الكبير، و<code>lang="ar"</code> بتقول إن اللغة عربي، و<code>dir="rtl"</code> تخلي الاتجاه من اليمين للشمال.</li>
+          <li><code>&lt;head&gt;</code> معلومات عن الصفحة مش ظاهرة للمستخدم: العنوان اللي في تاب المتصفح، والترميز، واللينكات.</li>
+          <li><code>&lt;body&gt;</code> كل حاجة المستخدم بيشوفها بتتحط هنا.</li>
+          <li><code>&lt;meta charset="UTF-8"&gt;</code> مهم جدًا في العربي، من غيره الحروف بتطلع رموز غريبة.</li>
+        </ul>
+
+        <div class="note"><b>الخاصية (Attribute):</b> أي حاجة جوه وسم الفتح شكلها <code>اسم="قيمة"</code> دي خاصية،
+          زي <code>lang="ar"</code> و<code>charset="UTF-8"</code>. الخصائص بتضيف معلومات للعنصر.</div>
+
+        <div class="try"><b>جرّب:</b> احفظ الملف ودوس عليه دبل كليك، هيفتح في المتصفح. غيّر نص الـ <code>&lt;h1&gt;</code>
+          واحفظ واعمل Refresh، وشوف بيتغير إزاي.</div>
+
+        <div class="warn"><b>غلط شائع:</b> تنسى تقفل الوسم. لو كتبت <code>&lt;p&gt;كلام</code> من غير <code>&lt;/p&gt;</code>،
+          المتصفح هيحاول يصلّح لوحده، وبعد كام سطر هتلاقي الصفحة باظت من غير ما تعرف السبب.
+          قاعدة: كل وسم فتح له قفل، إلا شوية وسوم زي <code>&lt;img&gt;</code> و<code>&lt;br&gt;</code>.</div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="num">2</span> العناوين والفقرات والنصوص</summary>
+      <div class="body">
+        <p>أي صفحة محتاجة ترتيب: عنوان كبير، عنوان فرعي، فقرات. الأدوات:</p>
+        <div class="tablewrap">
+          <table>
+            <tr><th>الوسم</th><th>بيساوي إيه</th><th>إمتى تستخدمه</th></tr>
+            <tr><td><code>h1</code></td><td>أكبر عنوان</td><td>عنوان الصفحة نفسه، واحد بس في الصفحة</td></tr>
+            <tr><td><code>h2</code> لحد <code>h6</code></td><td>عناوين أصغر بالتدريج</td><td>أقسام وعناوين فرعية بالترتيب</td></tr>
+            <tr><td><code>p</code></td><td>فقرة</td><td>أي كلام عادي</td></tr>
+            <tr><td><code>strong</code></td><td>مهم (بيطلع عريض)</td><td>كلمة عايز تلفت النظر ليها</td></tr>
+            <tr><td><code>em</code></td><td>تشديد (بيطلع مايل)</td><td>كلمة بتغير معنى الجملة</td></tr>
+            <tr><td><code>br</code></td><td>سطر جديد</td><td>نادرًا</td></tr>
+            <tr><td><code>hr</code></td><td>خط فاصل</td><td>فصل بين موضوعين</td></tr>
+          </table>
+        </div>
+        <pre><code>&lt;h1&gt;أكاديمية الزيرو&lt;/h1&gt;
+&lt;p&gt;أهلًا بيك في &lt;strong&gt;أول درس&lt;/strong&gt; في المسار.&lt;/p&gt;
+
+&lt;h2&gt;إيه اللي هتتعلمه؟&lt;/h2&gt;
+&lt;p&gt;هتتعلم تبني صفحة كاملة &lt;em&gt;من غير&lt;/em&gt; ما تحتاج حد.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;الدرس الجاي عن الروابط والصور.&lt;/p&gt;</code></pre>
+        <div class="note"><b>ليه الترتيب مهم؟</b> العناوين مش بس حجم خط، دي هيكل. محركات البحث وبرامج قراءة الشاشة
+          للمكفوفين بيعتمدوا على الترتيب ده. لو قفزت من <code>h1</code> لـ <code>h4</code> عشان الحجم عجبك،
+          انت كسرت الهيكل. الحجم بيتظبط بـ CSS.</div>
+        <div class="try"><b>جرّب:</b> اعمل صفحة فيها <code>h1</code>، وتحته 3 أقسام كل واحد بعنوان <code>h2</code>
+          وفقرة، وحط <code>strong</code> على أول كلمتين في كل فقرة.</div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="num">3</span> الروابط والصور</summary>
+      <div class="body">
+        <p>الويب كله مبني على الروابط. الوسم <code>&lt;a&gt;</code> (اختصار anchor) بينقلك من صفحة لصفحة:</p>
+        <pre><code>&lt;!-- لينك لموقع برّه --&gt;
+&lt;a href="https://developer.mozilla.org/ar/"&gt;موقع MDN&lt;/a&gt;
+
+&lt;!-- لينك لصفحة في نفس الفولدر --&gt;
+&lt;a href="about.html"&gt;عن الموقع&lt;/a&gt;
+
+&lt;!-- يفتح في تاب جديد --&gt;
+&lt;a href="https://www.w3schools.com/" target="_blank" rel="noopener"&gt;W3Schools&lt;/a&gt;</code></pre>
+        <p><code>href</code> هي العنوان اللي هيروح له. <code>about.html</code> من غير <code>https://</code>
+          معناها «ملف جنبي في نفس الفولدر»، أما اللينك الكامل فهو موقع تاني.</p>
+
+        <h4>الصور</h4>
+        <pre><code>&lt;img src="images/cat.jpg" alt="قطة بتنام على كيبورد" width="300"&gt;</code></pre>
+        <ul>
+          <li><code>src</code> مسار الصورة.</li>
+          <li><code>alt</code> نص بديل: بيظهر لو الصورة مش حملت، وبيقرأه برنامج الشاشة للمكفوفين. مش اختياري في الشغل الحقيقي.</li>
+          <li><code>&lt;img&gt;</code> وسم من غير قفل، لأن مفيش محتوى بينهم.</li>
+        </ul>
+        <div class="warn"><b>غلط شائع:</b> الصورة ما بتظهرش. 90٪ من الحالات السبب إن المسار غلط:
+          الملف مش في نفس الفولدر، أو الاسم فيه حرف كبير مختلف، أو الامتداد غلط.
+          افتح فولدر الصور وشوف الاسم بالظبط.</div>
+        <div class="try"><b>جرّب:</b> حط صورة جانب ملفك بمسار <code>images/اسم.png</code>،
+          وبعدين غيّر <code>src</code> لاسم غلط وشوف المتصفح بيعرض إيه بدل الصورة.</div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="num">4</span> القوائم والجداول</summary>
+      <div class="body">
+        <p>القوائم نوعين، والفرق بينهم في المعنى:</p>
+        <pre><code>&lt;!-- قائمة مش مرتبة: الترتيب مش مهم --&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- قائمة مرتبة: الخطوات بالترتيب --&gt;
+&lt;ol&gt;
+  &lt;li&gt;افتح محرر الكود&lt;/li&gt;
+  &lt;li&gt;اكتب الكود&lt;/li&gt;
+  &lt;li&gt;احفظ وشوف النتيجة&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+        <p><code>ul</code> قائمة مش مرتبة، <code>ol</code> قائمة مرتبة، وكل عنصر جواها <code>li</code>.</p>
+
+        <h4>الجداول</h4>
+        <p>الجدول لبيانات حقيقية (سعر، مقارنة، نتائج)، مش لترتيب الصفحة. ترتيب الصفحة شغل CSS:</p>
+        <pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;اللغة&lt;/th&gt;
+    &lt;th&gt;بتستخدم في إيه&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;HTML&lt;/td&gt;
+    &lt;td&gt;هيكل الصفحة&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;CSS&lt;/td&gt;
+    &lt;td&gt;شكل الصفحة&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+        <p><code>tr</code> صف، <code>th</code> خلية عنوان (بتطلع عريضة)، <code>td</code> خلية بيانات عادية.</p>
+        <div class="warn"><b>غلط شائع:</b> استخدام الجداول لعمل تخطيط الصفحة (أعمدة وصفوف). ده كان طريقة قديمة
+          وبتكسر الصفحة على الموبايل. التخطيط شغله CSS، والجدول للبيانات بس.</div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="num">5</span> الفورم: أول تفاعل حقيقي</summary>
+      <div class="body">
+        <p>الفورم هو اللي بياخد من المستخدم بيانات: اسم، إيميل، رسالة. أي صفحة تسجيل دخول شوفتها هي فورم.</p>
+        <pre><code>&lt;form&gt;
+  &lt;label for="name"&gt;اسمك&lt;/label&gt;
+  &lt;input id="name" type="text" placeholder="اكتب اسمك" required&gt;
+
+  &lt;label for="mail"&gt;إيميلك&lt;/label&gt;
+  &lt;input id="mail" type="email" placeholder="you@example.com"&gt;
+
+  &lt;label for="msg"&gt;رسالتك&lt;/label&gt;
+  &lt;textarea id="msg" rows="4"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;ابعت&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        <ul>
+          <li><code>label for="name"</code> مربوط بـ <code>id="name"</code>، ولما تدوس على الكلمة بيتحدد الحقل. مهم للموبايل وللمكفوفين.</li>
+          <li><code>type="email"</code> بيخلي المتصفح يتأكد إن اللي اتكتب شكل إيميل، ويطلع كيبورد فيه @ على الموبايل.</li>
+          <li><code>placeholder</code> نص إرشادي بيختفي لما تكتب.</li>
+          <li><code>required</code> بيمنع الإرسال لو الحقل فاضي.</li>
+          <li><code>button type="submit"</code> هو اللي بيبعت الفورم.</li>
+        </ul>
+        <div class="note"><b>الفورم لوحده مش بيبعت حاجة لمكان.</b> الإرسال الحقيقي محتاج سيرفر أو خدمة،
+          وده موضوع مرحلة تانية. دلوقتي عايزينك تفهم الشكل والوسوم.</div>
+        <div class="try"><b>جرّب:</b> اعمل فورم فيه اسم وإيميل ورسالة وزرار. دوس على الزرار من غير ما تكتب،
+          وشوف المتصفح بيمنعك وبيقول إيه.</div>
+      </div>
+    </details>
+
+    <details class="lesson">
+      <summary><span class="num">6</span> ترتيب الصفحة: العناصر الدلالية</summary>
+      <div class="body">
+        <p>ممكن تبني الصفحة كلها بـ <code>div</code>، بس <code>div</code> ملهاش معنى، هي صندوق فاضي.
+          العناصر الدلالية بتقول للمتصفح ومحركات البحث إيه دور كل جزء:</p>
+        <div class="tablewrap">
+          <table>
+            <tr><th>العنصر</th><th>دوره</th></tr>
+            <tr><td><code>header</code></td><td>رأس الصفحة: اللوجو والقائمة</td></tr>
+            <tr><td><code>nav</code></td><td>قائمة اللينكات الرئيسية</td></tr>
+            <tr><td><code>main</code></td><td>المحتوى الأساسي، واحد بس في الصفحة</td></tr>
+            <tr><td><code>section</code></td><td>قسم ليه عنوان</td></tr>
+            <tr><td><code>article</code></td><td>محتوى كامل قايم بذاته زي مقال أو بوست</td></tr>
+            <tr><td><code>aside</code></td><td>حاجة جانبية: إعلان أو معلومات إضافية</td></tr>
+            <tr><td><code>footer</code></td><td>أسفل الصفحة: حقوق ولينكات</td></tr>
+          </table>
+        </div>
+        <p>ده هيكل صفحة كاملة، انسخه وافتحه في المتصفح:</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;صفحتي الشخصية&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;منّة&lt;/h1&gt;
+    &lt;nav&gt;
+      &lt;a href="#about"&gt;عني&lt;/a&gt;
+      &lt;a href="#skills"&gt;مهاراتي&lt;/a&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="about"&gt;
+      &lt;h2&gt;عني&lt;/h2&gt;
+      &lt;p&gt;بتعلم برمجة من الزيرو، وببدأ بالويب.&lt;/p&gt;
+    &lt;/section&gt;
+
+    &lt;section id="skills"&gt;
+      &lt;h2&gt;مهاراتي&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;HTML&lt;/li&gt;
+        &lt;li&gt;CSS&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;p&gt;&amp;copy; 2026 كل الحقوق محفوظة&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <p>لاحظ حاجتين: <code>meta name="viewport"</code> مهم جدًا عشان الصفحة تظبط على الموبايل،
+          و<code>id</code> مع اللينك <code>#about</code> بيوديك لنفس المكان في الصفحة.</p>
+        <div class="try"><b>مشروعك الأول:</b> خد الكود ده، غيّر الاسم والمحتوى لمحتوى يخصك، وضيف صورة شخصية.
+          لو ظبط، انت رسميًا عملت صفحة ويب كاملة.</div>
+      </div>
+    </details>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><strong>الزيرو</strong> — موقع تعليمي مجاني من الصفر، مفيش إعلانات ومفيش تسجيل.</p>
+    <p>المصادر التقنية: MDN وW3Schools والتوثيق الرسمي لكل لغة. آخر تحديث: ديسمبر 2026.</p>
+  </div>
+</footer>
+<script src="site.js" defer></script>
+<script src="search-index.js" defer></script>
+</body>
+</html>
