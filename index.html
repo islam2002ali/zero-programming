@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الزيرو | تعلّم البرمجة من الصفر بالعربي</title>
-<meta name="description" content="مسار عربي كامل لتعلّم البرمجة من الصفر: HTML وCSS وJavaScript خطوة بخطوة، شرح الأدوات، مشاريع عملية، وكل حاجة مجانًا.">
+<meta name="description" content="مسار عربي كامل لتعلّم البرمجة من الصفر: HTML وCSS وJavaScript، الألوان، 18 لغة برمجة بمسار من الصفر للاحتراف، مشاريع عملية، وكل حاجة مجانًا.">
 <style>
 :root{
   --bg:#f6f7fb; --panel:#fff; --ink:#17202e; --muted:#5b6577; --line:#e3e7ef;
@@ -95,29 +95,66 @@ footer a{font-weight:700}
   .body{padding:14px 14px 4px}
   details.lesson>summary{padding:13px 14px;font-size:17.5px}
 }
+
+/* ===== إضافات: بحث، وضع ليلي، تقدم، فهرس ===== */
+.htools{display:flex;gap:6px;align-items:center;position:relative;margin-inline-start:auto}
+#searchBox{width:150px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-family:inherit;font-size:14.5px}
+#searchBox:focus{outline:2px solid var(--brand-soft);border-color:#bcc9e4}
+.tbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:5px 10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.searchout{position:absolute;top:40px;inset-inline-end:0;width:min(340px,86vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(15,23,42,.14);z-index:60;overflow:hidden}
+.searchout a{display:block;padding:9px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:14.5px}
+.searchout a:last-child{border-bottom:0}
+.searchout a b{display:block;font-size:15px}
+.searchout a span{color:var(--muted);font-size:12.5px}
+.searchout a:hover{background:var(--brand-soft);text-decoration:none}
+.nores{padding:10px 12px;color:var(--muted);font-size:14px}
+.prewrap{position:relative;margin:0 0 15px}
+.prewrap pre{margin:0}
+.copybtn{position:absolute;top:8px;inset-inline-start:8px;background:#243149;color:#dbe4f5;border:1px solid #34435f;border-radius:7px;font-size:12.5px;padding:3px 9px;cursor:pointer;font-family:inherit}
+.copybtn:hover{background:#2f3f5c}
+.done{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;margin-inline-start:8px;flex:none}
+.done.is-done{background:var(--accent-soft);color:var(--accent);border-color:#b6e0d8}
+#progress{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:14px;font-weight:700;color:var(--accent)}
+.pbar{display:inline-block;width:130px;height:9px;background:#dbe4f2;border-radius:99px;overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--accent)}
+main.withtoc{display:grid;grid-template-columns:232px minmax(0,1fr);gap:26px;align-items:start}
+aside.toc{position:sticky;top:74px;max-height:calc(100vh - 96px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.toctitle{font-weight:800;margin-bottom:6px;font-size:15px}
+aside.toc ul{list-style:none;padding:0;margin:0}
+aside.toc li{margin:0 0 3px}
+aside.toc a{display:block;padding:4px 8px;border-radius:7px;color:var(--muted);font-size:14px}
+aside.toc a.on{background:var(--brand-soft);color:var(--brand);font-weight:700}
+aside.toc a:hover{text-decoration:none;color:var(--brand)}
+details.sol{background:#f3f6fc;border:1px solid #dbe4f2;border-radius:11px;padding:10px 14px;margin:0 0 14px}
+details.sol summary{font-weight:800;cursor:pointer;font-size:16px}
+details.sol pre{margin:10px 0 0}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.ex h3{margin:0 0 4px;font-size:18px}
+html[data-theme="dark"]{--bg:#0b1020;--panel:#151d33;--ink:#e6ebf5;--muted:#93a3bd;--line:#243149;--brand:#7aa2ff;--brand-soft:#1b2742;--accent:#4ecdc4;--accent-soft:#122a2c;--warn:#f0b267;--warn-soft:#2a2113;--code-bg:#0a0f1c;--code-ink:#dbe4f5}
+html[data-theme="dark"] pre{background:var(--code-bg)}
+html[data-theme="dark"] code{background:#1d2740;color:#dbe4f5}
+html[data-theme="dark"] table{background:var(--panel)}
+html[data-theme="dark"] th{background:#1b2742}
+html[data-theme="dark"] details.sol{background:#141d31;border-color:#243149}
+html[data-theme="dark"] .searchout,html[data-theme="dark"] .card,html[data-theme="dark"] .lesson,html[data-theme="dark"] details.lesson,html[data-theme="dark"] aside.toc,html[data-theme="dark"] .ex{background:var(--panel)}
+html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
+@media (max-width:900px){
+  main.withtoc{display:block}
+  aside.toc{position:static;max-height:none;margin-bottom:16px}
+  .htools{width:100%;margin-top:6px}
+  #searchBox{flex:1;width:auto}
+}
 </style>
 </head>
 <body>
-
 <header class="top">
   <div class="wrap top-inner">
-    <a class="logo" href="#top"><span class="mark">0</span> الزيرو</a>
-    <nav class="mainnav">
-      <a href="#start">البداية</a>
-      <a href="#roadmap">المسار</a>
-      <a href="#html">HTML</a>
-      <a href="#css">CSS</a>
-      <a href="#js">JavaScript</a>
-      <a href="#tools">الأدوات</a>
-      <a href="#projects">مشاريع</a>
-      <a href="#plan">خطة ١٢ أسبوع</a>
-    </nav>
+    <a class="logo" href="index.html"><span class="mark">0</span> الزيرو</a>
+    <nav class="mainnav"><a href="start.html">ابدأ من هنا</a><a href="index.html" class="active">البداية</a><a href="html.html">HTML</a><a href="css.html">CSS</a><a href="js.html">JavaScript</a><a href="colors.html">الألوان</a><a href="languages.html">اللغات</a><a href="tools.html">الأدوات</a><a href="projects.html">مشاريع</a></nav>
   </div>
 </header>
-
-<main class="wrap" id="top">
-
-  <section class="hero">
+<main class="wrap">
+<section class="hero">
     <span class="eyebrow">مجاني بالكامل · بالعربي · من أول سطر كود</span>
     <h1>تعلّم البرمجة من الزيرو، خطوة ورا خطوة</h1>
     <p class="lead">
@@ -130,8 +167,7 @@ footer a{font-weight:700}
       <a class="btn ghost" href="#roadmap">شوف المسار كامل</a>
     </div>
   </section>
-
-  <section class="block" id="start">
+<section class="block" id="start">
     <h2>إيه هي البرمجة أصلًا؟</h2>
     <p class="sub">قبل أي كود، لازم تكون الصورة واضحة في دماغك.</p>
     <p>
@@ -168,8 +204,7 @@ function رحّب(شخص) {
       وروح على تاب <em>Console</em>. اكتب <code>console.log("أنا بدأت")</code> ودوس Enter.
     </div>
   </section>
-
-  <section class="block" id="roadmap">
+<section class="block" id="roadmap">
     <h2>المسار الكامل، بالترتيب</h2>
     <p class="sub">الترتيب ده مش رأي، هو الطريق اللي بيشتغل. المدد تقديرية لساعة لساعة ونص في اليوم.</p>
 
@@ -177,7 +212,7 @@ function رحّب(شخص) {
       <div class="badge">المرحلة<br>0</div>
       <div>
         <h3>قبل الكود: تفكير ومصطلحات</h3>
-        <div class="time">٣ إلى ٥ أيام</div>
+        <div class="time">3 إلى 5 أيام</div>
         <p>مش هتكتب كود. هتفهم إيه البرنامج، إيه الفرق بين الواجهة (frontend) والباك إند (backend)،
           وإيه اللي بيحصل لما تكتب لينك وتدوس Enter.</p>
         <ul class="checklist">
@@ -213,7 +248,7 @@ function رحّب(شخص) {
       <div class="badge">المرحلة<br>3</div>
       <div>
         <h3>JavaScript: المنطق والتفاعل</h3>
-        <div class="time">٣ أسابيع</div>
+        <div class="time">3 أسابيع</div>
         <p>المتغيرات، الشروط، الحلقات، الدوال، المصفوفات والكائنات، والتعامل مع عناصر الصفحة والأحداث.</p>
         <p><strong>علامة إنك خلصت:</strong> تعمل آلة حاسبة وقائمة مهام شغالة من غير نسخ كود.</p>
         <p><a href="#js">ابدأ دروس JavaScript ←</a></p>
@@ -235,7 +270,7 @@ function رحّب(شخص) {
       <div class="badge">المرحلة<br>5</div>
       <div>
         <h3>اختيار المسار</h3>
-        <div class="time">من ٣ لـ ٦ شهور</div>
+        <div class="time">من 3 لـ 6 شهور</div>
         <p>بعد الأساسيات تختار طريق واحد وتمشي فيه لآخره. التشتيت هنا هو اللي بيقتل المبتدئين.</p>
         <div class="tablewrap">
           <table>
@@ -249,934 +284,9 @@ function رحّب(شخص) {
       </div>
     </div>
   </section>
-  <section class="block" id="html">
-    <h2>HTML من الزيرو</h2>
-    <p class="sub">٦ دروس. HTML هي اللي بتبني بيها هيكل أي صفحة: العنوان فين، الفقرة فين، الصورة فين. دوس على أي درس يفتح.</p>
-
-    <details class="lesson" open>
-      <summary><span class="num">١</span> HTML إيه هي، وإزاي تكتب أول صفحة</summary>
-      <div class="body">
-        <p>كل صفحة ويب ملف نصي اسمه <code>index.html</code>، فيه كلام محاط بحاجات اسمها <strong>وسوم (Tags)</strong>.
-          الوسم بيفتح وبينقفل، واللي بينهم هو المحتوى:</p>
-        <pre><code>&lt;p&gt;ده كلام هيظهر في الصفحة&lt;/p&gt;</code></pre>
-        <p><code>&lt;p&gt;</code> وسم الفتح، <code>&lt;/p&gt;</code> وسم الإغلاق، والفرق بينهم الشرطة المايلة.
-          <code>p</code> اختصار <em>paragraph</em> يعني فقرة. الوسم + المحتوى + وسم الإغلاق = <strong>عنصر</strong>.</p>
-
-        <h4>الهيكل اللي كل صفحة لازم يبقى فيه</h4>
-        <p>افتح أي محرر نصوص، واكتب اللي تحت بالظبط، واحفظه باسم <code>index.html</code>:</p>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="ar" dir="rtl"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;title&gt;صفحتي الأولى&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;h1&gt;أهلًا بيكم في صفحتي&lt;/h1&gt;
-  &lt;p&gt;دي أول صفحة أكتبها بإيدي.&lt;/p&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-
-        <p>سطر سطر:</p>
-        <ul>
-          <li><code>&lt;!DOCTYPE html&gt;</code> بيقول للمتصفح: دي صفحة HTML حديثة.</li>
-          <li><code>&lt;html&gt;</code> الغلاف الكبير، و<code>lang="ar"</code> بتقول إن اللغة عربي، و<code>dir="rtl"</code> تخلي الاتجاه من اليمين للشمال.</li>
-          <li><code>&lt;head&gt;</code> معلومات عن الصفحة مش ظاهرة للمستخدم: العنوان اللي في تاب المتصفح، والترميز، واللينكات.</li>
-          <li><code>&lt;body&gt;</code> كل حاجة المستخدم بيشوفها بتتحط هنا.</li>
-          <li><code>&lt;meta charset="UTF-8"&gt;</code> مهم جدًا في العربي، من غيره الحروف بتطلع رموز غريبة.</li>
-        </ul>
-
-        <div class="note"><b>الخاصية (Attribute):</b> أي حاجة جوه وسم الفتح شكلها <code>اسم="قيمة"</code> دي خاصية،
-          زي <code>lang="ar"</code> و<code>charset="UTF-8"</code>. الخصائص بتضيف معلومات للعنصر.</div>
-
-        <div class="try"><b>جرّب:</b> احفظ الملف ودوس عليه دبل كليك، هيفتح في المتصفح. غيّر نص الـ <code>&lt;h1&gt;</code>
-          واحفظ واعمل Refresh، وشوف بيتغير إزاي.</div>
-
-        <div class="warn"><b>غلط شائع:</b> تنسى تقفل الوسم. لو كتبت <code>&lt;p&gt;كلام</code> من غير <code>&lt;/p&gt;</code>،
-          المتصفح هيحاول يصلّح لوحده، وبعد كام سطر هتلاقي الصفحة باظت من غير ما تعرف السبب.
-          قاعدة: كل وسم فتح له قفل، إلا شوية وسوم زي <code>&lt;img&gt;</code> و<code>&lt;br&gt;</code>.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٢</span> العناوين والفقرات والنصوص</summary>
-      <div class="body">
-        <p>أي صفحة محتاجة ترتيب: عنوان كبير، عنوان فرعي، فقرات. الأدوات:</p>
-        <div class="tablewrap">
-          <table>
-            <tr><th>الوسم</th><th>بيساوي إيه</th><th>إمتى تستخدمه</th></tr>
-            <tr><td><code>h1</code></td><td>أكبر عنوان</td><td>عنوان الصفحة نفسه، واحد بس في الصفحة</td></tr>
-            <tr><td><code>h2</code> لحد <code>h6</code></td><td>عناوين أصغر بالتدريج</td><td>أقسام وعناوين فرعية بالترتيب</td></tr>
-            <tr><td><code>p</code></td><td>فقرة</td><td>أي كلام عادي</td></tr>
-            <tr><td><code>strong</code></td><td>مهم (بيطلع عريض)</td><td>كلمة عايز تلفت النظر ليها</td></tr>
-            <tr><td><code>em</code></td><td>تشديد (بيطلع مايل)</td><td>كلمة بتغير معنى الجملة</td></tr>
-            <tr><td><code>br</code></td><td>سطر جديد</td><td>نادرًا</td></tr>
-            <tr><td><code>hr</code></td><td>خط فاصل</td><td>فصل بين موضوعين</td></tr>
-          </table>
-        </div>
-        <pre><code>&lt;h1&gt;أكاديمية الزيرو&lt;/h1&gt;
-&lt;p&gt;أهلًا بيك في &lt;strong&gt;أول درس&lt;/strong&gt; في المسار.&lt;/p&gt;
-
-&lt;h2&gt;إيه اللي هتتعلمه؟&lt;/h2&gt;
-&lt;p&gt;هتتعلم تبني صفحة كاملة &lt;em&gt;من غير&lt;/em&gt; ما تحتاج حد.&lt;/p&gt;
-&lt;hr&gt;
-&lt;p&gt;الدرس الجاي عن الروابط والصور.&lt;/p&gt;</code></pre>
-        <div class="note"><b>ليه الترتيب مهم؟</b> العناوين مش بس حجم خط، دي هيكل. محركات البحث وبرامج قراءة الشاشة
-          للمكفوفين بيعتمدوا على الترتيب ده. لو قفزت من <code>h1</code> لـ <code>h4</code> عشان الحجم عجبك،
-          انت كسرت الهيكل. الحجم بيتظبط بـ CSS.</div>
-        <div class="try"><b>جرّب:</b> اعمل صفحة فيها <code>h1</code>، وتحته ٣ أقسام كل واحد بعنوان <code>h2</code>
-          وفقرة، وحط <code>strong</code> على أول كلمتين في كل فقرة.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٣</span> الروابط والصور</summary>
-      <div class="body">
-        <p>الويب كله مبني على الروابط. الوسم <code>&lt;a&gt;</code> (اختصار anchor) بينقلك من صفحة لصفحة:</p>
-        <pre><code>&lt;!-- لينك لموقع برّه --&gt;
-&lt;a href="https://developer.mozilla.org/ar/"&gt;موقع MDN&lt;/a&gt;
-
-&lt;!-- لينك لصفحة في نفس الفولدر --&gt;
-&lt;a href="about.html"&gt;عن الموقع&lt;/a&gt;
-
-&lt;!-- يفتح في تاب جديد --&gt;
-&lt;a href="https://www.w3schools.com/" target="_blank" rel="noopener"&gt;W3Schools&lt;/a&gt;</code></pre>
-        <p><code>href</code> هي العنوان اللي هيروح له. <code>about.html</code> من غير <code>https://</code>
-          معناها «ملف جنبي في نفس الفولدر»، أما اللينك الكامل فهو موقع تاني.</p>
-
-        <h4>الصور</h4>
-        <pre><code>&lt;img src="images/cat.jpg" alt="قطة بتنام على كيبورد" width="300"&gt;</code></pre>
-        <ul>
-          <li><code>src</code> مسار الصورة.</li>
-          <li><code>alt</code> نص بديل: بيظهر لو الصورة مش حملت، وبيقرأه برنامج الشاشة للمكفوفين. مش اختياري في الشغل الحقيقي.</li>
-          <li><code>&lt;img&gt;</code> وسم من غير قفل، لأن مفيش محتوى بينهم.</li>
-        </ul>
-        <div class="warn"><b>غلط شائع:</b> الصورة ما بتظهرش. ٩٠٪ من الحالات السبب إن المسار غلط:
-          الملف مش في نفس الفولدر، أو الاسم فيه حرف كبير مختلف، أو الامتداد غلط.
-          افتح فولدر الصور وشوف الاسم بالظبط.</div>
-        <div class="try"><b>جرّب:</b> حط صورة جانب ملفك بمسار <code>images/اسم.png</code>،
-          وبعدين غيّر <code>src</code> لاسم غلط وشوف المتصفح بيعرض إيه بدل الصورة.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٤</span> القوائم والجداول</summary>
-      <div class="body">
-        <p>القوائم نوعين، والفرق بينهم في المعنى:</p>
-        <pre><code>&lt;!-- قائمة مش مرتبة: الترتيب مش مهم --&gt;
-&lt;ul&gt;
-  &lt;li&gt;HTML&lt;/li&gt;
-  &lt;li&gt;CSS&lt;/li&gt;
-  &lt;li&gt;JavaScript&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;!-- قائمة مرتبة: الخطوات بالترتيب --&gt;
-&lt;ol&gt;
-  &lt;li&gt;افتح محرر الكود&lt;/li&gt;
-  &lt;li&gt;اكتب الكود&lt;/li&gt;
-  &lt;li&gt;احفظ وشوف النتيجة&lt;/li&gt;
-&lt;/ol&gt;</code></pre>
-        <p><code>ul</code> قائمة مش مرتبة، <code>ol</code> قائمة مرتبة، وكل عنصر جواها <code>li</code>.</p>
-
-        <h4>الجداول</h4>
-        <p>الجدول لبيانات حقيقية (سعر، مقارنة، نتائج)، مش لترتيب الصفحة. ترتيب الصفحة شغل CSS:</p>
-        <pre><code>&lt;table&gt;
-  &lt;tr&gt;
-    &lt;th&gt;اللغة&lt;/th&gt;
-    &lt;th&gt;بتستخدم في إيه&lt;/th&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-    &lt;td&gt;HTML&lt;/td&gt;
-    &lt;td&gt;هيكل الصفحة&lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-    &lt;td&gt;CSS&lt;/td&gt;
-    &lt;td&gt;شكل الصفحة&lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/table&gt;</code></pre>
-        <p><code>tr</code> صف، <code>th</code> خلية عنوان (بتطلع عريضة)، <code>td</code> خلية بيانات عادية.</p>
-        <div class="warn"><b>غلط شائع:</b> استخدام الجداول لعمل تخطيط الصفحة (أعمدة وصفوف). ده كان طريقة قديمة
-          وبتكسر الصفحة على الموبايل. التخطيط شغله CSS، والجدول للبيانات بس.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٥</span> الفورم: أول تفاعل حقيقي</summary>
-      <div class="body">
-        <p>الفورم هو اللي بياخد من المستخدم بيانات: اسم، إيميل، رسالة. أي صفحة تسجيل دخول شوفتها هي فورم.</p>
-        <pre><code>&lt;form&gt;
-  &lt;label for="name"&gt;اسمك&lt;/label&gt;
-  &lt;input id="name" type="text" placeholder="اكتب اسمك" required&gt;
-
-  &lt;label for="mail"&gt;إيميلك&lt;/label&gt;
-  &lt;input id="mail" type="email" placeholder="you@example.com"&gt;
-
-  &lt;label for="msg"&gt;رسالتك&lt;/label&gt;
-  &lt;textarea id="msg" rows="4"&gt;&lt;/textarea&gt;
-
-  &lt;button type="submit"&gt;ابعت&lt;/button&gt;
-&lt;/form&gt;</code></pre>
-        <ul>
-          <li><code>label for="name"</code> مربوط بـ <code>id="name"</code>، ولما تدوس على الكلمة بيتحدد الحقل. مهم للموبايل وللمكفوفين.</li>
-          <li><code>type="email"</code> بيخلي المتصفح يتأكد إن اللي اتكتب شكل إيميل، ويطلع كيبورد فيه @ على الموبايل.</li>
-          <li><code>placeholder</code> نص إرشادي بيختفي لما تكتب.</li>
-          <li><code>required</code> بيمنع الإرسال لو الحقل فاضي.</li>
-          <li><code>button type="submit"</code> هو اللي بيبعت الفورم.</li>
-        </ul>
-        <div class="note"><b>الفورم لوحده مش بيبعت حاجة لمكان.</b> الإرسال الحقيقي محتاج سيرفر أو خدمة،
-          وده موضوع مرحلة تانية. دلوقتي عايزينك تفهم الشكل والوسوم.</div>
-        <div class="try"><b>جرّب:</b> اعمل فورم فيه اسم وإيميل ورسالة وزرار. دوس على الزرار من غير ما تكتب،
-          وشوف المتصفح بيمنعك وبيقول إيه.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٦</span> ترتيب الصفحة: العناصر الدلالية</summary>
-      <div class="body">
-        <p>ممكن تبني الصفحة كلها بـ <code>div</code>، بس <code>div</code> ملهاش معنى، هي صندوق فاضي.
-          العناصر الدلالية بتقول للمتصفح ومحركات البحث إيه دور كل جزء:</p>
-        <div class="tablewrap">
-          <table>
-            <tr><th>العنصر</th><th>دوره</th></tr>
-            <tr><td><code>header</code></td><td>رأس الصفحة: اللوجو والقائمة</td></tr>
-            <tr><td><code>nav</code></td><td>قائمة اللينكات الرئيسية</td></tr>
-            <tr><td><code>main</code></td><td>المحتوى الأساسي، واحد بس في الصفحة</td></tr>
-            <tr><td><code>section</code></td><td>قسم ليه عنوان</td></tr>
-            <tr><td><code>article</code></td><td>محتوى كامل قايم بذاته زي مقال أو بوست</td></tr>
-            <tr><td><code>aside</code></td><td>حاجة جانبية: إعلان أو معلومات إضافية</td></tr>
-            <tr><td><code>footer</code></td><td>أسفل الصفحة: حقوق ولينكات</td></tr>
-          </table>
-        </div>
-        <p>ده هيكل صفحة كاملة، انسخه وافتحه في المتصفح:</p>
-        <pre><code>&lt;!DOCTYPE html&gt;
-&lt;html lang="ar" dir="rtl"&gt;
-&lt;head&gt;
-  &lt;meta charset="UTF-8"&gt;
-  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
-  &lt;title&gt;صفحتي الشخصية&lt;/title&gt;
-&lt;/head&gt;
-&lt;body&gt;
-  &lt;header&gt;
-    &lt;h1&gt;منّة&lt;/h1&gt;
-    &lt;nav&gt;
-      &lt;a href="#about"&gt;عني&lt;/a&gt;
-      &lt;a href="#skills"&gt;مهاراتي&lt;/a&gt;
-    &lt;/nav&gt;
-  &lt;/header&gt;
-
-  &lt;main&gt;
-    &lt;section id="about"&gt;
-      &lt;h2&gt;عني&lt;/h2&gt;
-      &lt;p&gt;بتعلم برمجة من الزيرو، وببدأ بالويب.&lt;/p&gt;
-    &lt;/section&gt;
-
-    &lt;section id="skills"&gt;
-      &lt;h2&gt;مهاراتي&lt;/h2&gt;
-      &lt;ul&gt;
-        &lt;li&gt;HTML&lt;/li&gt;
-        &lt;li&gt;CSS&lt;/li&gt;
-      &lt;/ul&gt;
-    &lt;/section&gt;
-  &lt;/main&gt;
-
-  &lt;footer&gt;
-    &lt;p&gt;&amp;copy; 2026 كل الحقوق محفوظة&lt;/p&gt;
-  &lt;/footer&gt;
-&lt;/body&gt;
-&lt;/html&gt;</code></pre>
-        <p>لاحظ حاجتين: <code>meta name="viewport"</code> مهم جدًا عشان الصفحة تظبط على الموبايل،
-          و<code>id</code> مع اللينك <code>#about</code> بيوديك لنفس المكان في الصفحة.</p>
-        <div class="try"><b>مشروعك الأول:</b> خد الكود ده، غيّر الاسم والمحتوى لمحتوى يخصك، وضيف صورة شخصية.
-          لو ظبط، انت رسميًا عملت صفحة ويب كاملة.</div>
-      </div>
-    </details>
-  </section>
-  <section class="block" id="css">
-    <h2>CSS من الزيرو</h2>
-    <p class="sub">٦ دروس. HTML بتبني الهيكل، وCSS هي اللي بتلبّسه: اللون، المسافة، الخط، والترتيب.</p>
-
-    <details class="lesson">
-      <summary><span class="num">١</span> أول قاعدة CSS، وإزاي تربطها بالصفحة</summary>
-      <div class="body">
-        <p>كل CSS عبارة عن قاعدة واحدة متكررة، شكلها كده:</p>
-        <pre><code>المحدد {
-  الخاصية: القيمة;
-}</code></pre>
-        <p>مثال حقيقي:</p>
-        <pre><code>h1 {
-  color: #1d4ed8;
-  font-size: 40px;
-}</code></pre>
-        <p>المعنى: «يا متصفح، أي <code>h1</code> في الصفحة، خلّي لونه أزرق وحجمه ٤٠ بكسل».
-          <code>color</code> خاصية، <code>#1d4ed8</code> القيمة، والفاصلة المنقوطة بعد كل قيمة إلزامية.</p>
-
-        <h4>تلات طرق لربط CSS، وواحدة بس هي الصح</h4>
-        <ul>
-          <li><strong>خارجي (الأفضل):</strong> ملف <code>style.css</code> جانب الصفحة، وفي الـ <code>head</code>:
-            <code>&lt;link rel="stylesheet" href="style.css"&gt;</code>. ملف واحد بيخدم كل الصفحات.</li>
-          <li><strong>داخلي:</strong> وسم <code>&lt;style&gt;</code> جوه الـ <code>head</code>. ينفع لصفحة واحدة.</li>
-          <li><strong>مباشر:</strong> <code>style="color:red"</code> على العنصر نفسه. بيتغلّب على كل حاجة،
-            وبيخلي التعديل مستقبلًا صعب. استخدمه في أضيق الحدود.</li>
-        </ul>
-        <div class="try"><b>جرّب:</b> خد صفحتك من دروس HTML، واعمل ملف <code>style.css</code> جانبها، واربطه،
-          وخلّي الـ <code>body</code> خلفيته فاتحة والخط أوضح.</div>
-        <div class="warn"><b>غلط شائع:</b> تعدّل الـ CSS ومفيش أي تغيير. السبب غالبًا: الملف مش مربوط،
-          أو اسم الملف غلط، أو المتصفح محتفظ بنسخة قديمة (دوس Ctrl + F5).</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٢</span> المحددات: إزاي تختار العنصر الصح</summary>
-      <div class="body">
-        <p>لو كتبت <code>p</code> بس، هتأثر على كل الفقرات. عشان تخصص أكتر، فيه محددات:</p>
-        <pre><code>/* كل الفقرات */
-p { line-height: 1.8; }
-
-/* أي عنصر عليه class="note" (بيتكرر) */
-.note { background: #eef2ff; }
-
-/* العنصر اللي عليه id="hero" (واحد بس في الصفحة) */
-#hero { padding: 40px; }
-
-/* لينك جوه قائمة بس */
-nav a { color: #333; }
-
-/* لما الماوس ييجي على الزرار */
-button:hover { background: #1a43bd; }</code></pre>
-        <div class="tablewrap">
-          <table>
-            <tr><th>المحدد</th><th>بيختار</th><th>إمتى تستخدمه</th></tr>
-            <tr><td><code>p</code></td><td>كل عناصر من نوع معين</td><td>تنسيق عام للوسم</td></tr>
-            <tr><td><code>.card</code></td><td>أي عنصر عليه <code>class="card"</code></td><td>أغلب شغلك هيكون بيه</td></tr>
-            <tr><td><code>#hero</code></td><td>العنصر اللي عليه <code>id="hero"</code></td><td>عنصر واحد مميز</td></tr>
-            <tr><td><code>nav a</code></td><td>لينكات جوه <code>nav</code></td><td>تخصيص بدون ما تأثر على باقي اللينكات</td></tr>
-          </table>
-        </div>
-        <p>ولو عنصر واحد اتأثر بأكتر من قاعدة، مين بيكسب؟ اللي <strong>أكثر تحديدًا</strong>
-          (id أقوى من class، والـ class أقوى من اسم الوسم). ولو الاتنين نفس القوة، اللي مكتوب <strong>تحت</strong> بيكسب.</p>
-        <div class="note"><b>نصيحة من الأول:</b> ابعد عن <code>id</code> في التنسيق واستخدم <code>class</code>.
-          الـ id للينكات الداخلية وللـ JavaScript.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٣</span> الموديل: العنصر صندوق، والصندوق ليه ٤ حواف</summary>
-      <div class="body">
-        <p>كل عنصر في الصفحة صندوق. من جوه لبرّه: <strong>المحتوى</strong>، ثم <code>padding</code> (حشو داخلي)،
-          ثم <code>border</code> (حدود)، ثم <code>margin</code> (مسافة برّه).
-          لو فهمت دي، ٧٠٪ من مشاكل الترتيب هتختفي.</p>
-        <pre><code>.card {
-  padding: 20px;        /* مسافة جوه الصندوق */
-  border: 1px solid #ddd;
-  margin-bottom: 16px;  /* مسافة بينه وبين اللي تحته */
-  border-radius: 12px;  /* يخلي الحواف مدورة */
-}</code></pre>
-        <p>وممكن تحدد كل جهة لوحدها: <code>padding-top</code>، <code>margin-inline-start</code>
-          (بداية السطر، وبتشتغل صح مع العربي). الاختصار <code>padding: 10px 20px</code>
-          معناه فوق وتحت ١٠، يمين وشمال ٢٠.</p>
-        <div class="warn"><b>غلط شائع ومهم:</b> العنصر بيطلع أعرض من الشاشة. السبب إن <code>width</code>
-          بيحسب المحتوى بس، والـ padding والـ border بيتزادوا عليه. الحل سطر واحد في أول ملف CSS:
-          <code>* { box-sizing: border-box; }</code> وكده العرض بيشمل الحشو والحدود.</div>
-        <div class="try"><b>جرّب:</b> اعمل <code>div</code> فيه كلام وحط عليه <code>padding: 40px</code>،
-          وبعدين غيّره لـ <code>margin: 40px</code>، وشوف الفرق بعينك.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٤</span> الألوان والخطوط والنصوص</summary>
-      <div class="body">
-        <pre><code>body {
-  font-family: -apple-system, "Segoe UI", Tahoma, sans-serif;
-  font-size: 18px;
-  line-height: 1.8;      /* المسافة بين السطور */
-  color: #17202e;
-  background: #f6f7fb;
-}
-
-h1 { font-size: 40px; font-weight: 800; }
-
-.muted { color: #5b6577; font-size: 16px; }
-
-a { color: #1d4ed8; text-decoration: none; }
-a:hover { text-decoration: underline; }</code></pre>
-        <p>الألوان بتتكتب بأكتر من طريقة، وكلها بتنفع:</p>
-        <ul>
-          <li><code>#1d4ed8</code> كود هيكس، الأدق والأشهر.</li>
-          <li><code>rgb(29, 78, 216)</code> نفس اللون بطريقة تانية.</li>
-          <li><code>navy</code> اسم لون جاهز، سهل بس محدود.</li>
-          <li><code>rgba(0,0,0,.5)</code> أسود بشفافية ٥٠٪.</li>
-        </ul>
-        <div class="note"><b>قاعدة الشكل الحلو:</b> متستخدمش أكتر من لونين أساسيين + رمادي للنصوص الثانوية.
-          الصفحة اللي فيها ٧ ألوان بتبان مبعوّجة. المسافات الكبيرة والخط المقروء بيعملوا فرق أكبر من الألوان.</div>
-        <div class="try"><b>جرّب:</b> خد لون واحد واستخدمه في اللينكات والعناوين، وخلّي الباقي أبيض ورمادي.
-          هتلاقي الصفحة بقت مترتبة من غير مجهود.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٥</span> Flexbox: ترتيب العناصر جنب بعضها</summary>
-      <div class="body">
-        <p>زمان كان ترتيب العناصر جنب بعضها وجع قلب. دلوقتي <code>display: flex</code> بيعمل أغلب التخطيطات الحديثة.</p>
-        <pre><code>.row {
-  display: flex;
-  gap: 16px;                        /* مسافة بين العناصر */
-  justify-content: space-between;   /* توزيع أفقي */
-  align-items: center;              /* محاذاة رأسية */
-  flex-wrap: wrap;                  /* ينزل سطر جديد لو المساحة ضاقت */
-}
-
-.row > div {
-  flex: 1;                          /* كل عنصر ياخد مساحة متساوية */
-}</code></pre>
-        <div class="tablewrap">
-          <table>
-            <tr><th>الخاصية</th><th>بتعمل إيه</th></tr>
-            <tr><td><code>justify-content</code></td><td>التوزيع على المحور الأساسي: <code>flex-start</code>، <code>center</code>، <code>space-between</code></td></tr>
-            <tr><td><code>align-items</code></td><td>المحاذاة على المحور التاني: <code>center</code>، <code>stretch</code></td></tr>
-            <tr><td><code>gap</code></td><td>مسافة بين العناصر، أنضف من margin على كل عنصر</td></tr>
-            <tr><td><code>flex-direction</code></td><td><code>row</code> أفقي (الافتراضي) أو <code>column</code> رأسي</td></tr>
-          </table>
-        </div>
-        <p>وعشان توسّط أي حاجة في نص الشاشة بالظبط، السطور دي كافيين:</p>
-        <pre><code>.center {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-}</code></pre>
-        <div class="try"><b>جرّب:</b> اعمل هيدر فيه لوجو على اليمين ولينكات على الشمال:
-          <code>display: flex; justify-content: space-between; align-items: center;</code></div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٦</span> الموبايل: الوحدات والتصميم المتجاوب</summary>
-      <div class="body">
-        <p>أكتر من نص الناس هيفتحوا موقعك من الموبايل. لو صممت على شاشة كبيرة بس، الصفحة هتطلع برّه الشاشة.</p>
-        <h4>الوحدات</h4>
-        <ul>
-          <li><code>px</code> بكسل ثابت، مناسب للحدود والتفاصيل الصغيرة.</li>
-          <li><code>rem</code> نسبة لحجم خط الصفحة (١rem = ١٦px غالبًا). الأفضل للخطوط والمسافات.</li>
-          <li><code>%</code> نسبة من الأب، زي <code>width: 100%</code>.</li>
-          <li><code>vw</code> نسبة من عرض الشاشة، زي <code>width: 90vw</code>.</li>
-        </ul>
-        <h4>media query</h4>
-        <pre><code>/* الشكل الافتراضي للموبايل */
-.cards { display: grid; gap: 12px; }
-
-/* لو الشاشة ٧٦٨ بكسل أو أكبر */
-@media (min-width: 768px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
-}</code></pre>
-        <p>الطريقة دي اسمها <strong>Mobile First</strong>: بتصمم للموبايل الأول، وبعدين تكبّر.
-          أسهل بكتير من العكس، لأن الشاشة الصغيرة هي اللي بتكشف المشاكل.</p>
-        <div class="warn"><b>غلط شائع:</b> تنسى
-          <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>
-          في الـ head. من غيرها الموبايل بيعرض الصفحة مصغّرة كأنها شاشة لابتوب.</div>
-        <div class="try"><b>جرّب:</b> افتح صفحتك، دوس F12، ودوس أيقونة الموبايل (أو Ctrl + Shift + M)،
-          وصغّر العرض وشوف فين أول حاجة بتتكسر.</div>
-      </div>
-    </details>
-  </section>
-  <section class="block" id="js">
-    <h2>JavaScript من الزيرو</h2>
-    <p class="sub">٨ دروس. دي أول لغة برمجة حقيقية في المسار: فيها منطق وقرارات وتكرار، وبها بتخلي الصفحة تتفاعل.</p>
-
-    <details class="lesson">
-      <summary><span class="num">١</span> أول سطر، وأول أداة هتشتغل بيها</summary>
-      <div class="body">
-        <p>JavaScript بتشتغل جوه المتصفح. أول أمر تتعلمه هو <code>console.log</code>،
-          بيطبع أي حاجة في الكونسول عشان تشوف النتيجة.</p>
-        <p>اربط ملف JavaScript بآخر صفحتك، قبل قفل <code>&lt;/body&gt;</code>:</p>
-        <pre><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code></pre>
-        <p>وجوه <code>app.js</code> اكتب:</p>
-        <pre><code>console.log("أهلًا، أنا شغال");
-console.log(2 + 3);</code></pre>
-        <p>افتح الصفحة، ودوس F12، وروح على تاب <strong>Console</strong>. هتلاقي السطرين طلعوا.
-          الكونسول هو مكانك المفضل من دلوقتي: بيكتبلك النتيجة، وبيقولك على الأخطاء وسطرها.</p>
-        <div class="note"><b>ليه بنكتب الكود في ملف مش جوه الصفحة؟</b> عشان تنظيم: HTML للهيكل،
-          CSS للشكل، JS للمنطق. تلات ملفات، كل واحد شغله واضح.</div>
-        <div class="try"><b>جرّب:</b> في الكونسول اكتب <code>alert("تجربة")</code> ودوس Enter،
-          وبعدها <code>document.body.style.background = "black"</code> وشوف الصفحة.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٢</span> المتغيرات وأنواع البيانات</summary>
-      <div class="body">
-        <p>المتغير صندوق بتحط فيه قيمة وتستخدمها بعدين. عندنا تلات كلمات:</p>
-        <pre><code>let عمر = 26;          // بيتغير بعدين
-const اسم = "منّة";    // ثابت، مينفعش يتغير
-var قديم = "متستخدمهاش";</code></pre>
-        <ul>
-          <li><code>let</code> للقيم اللي هتتغير، زي العداد.</li>
-          <li><code>const</code> للقيم اللي مش هتتغير، وده الافتراضي في أغلب الكود الحديث.</li>
-          <li><code>var</code> طريقة قديمة فيها مشاكل في النطاق. متستخدمهاش في كود جديد.</li>
-        </ul>
-        <h4>الأنواع الأساسية</h4>
-        <pre><code>let رقم = 42;              // number
-let سعر = 19.99;           // number (مفيش فرق بين صحيح وعشري)
-let نص = "كلام";           // string
-let صح = true;             // boolean (true أو false)
-let فاضي = null;           // مفيش قيمة، وده مقصود
-let مش_معروف;              // undefined: معرّف من غير قيمة
-
-console.log("السعر: " + سعر + " جنيه");
-// الطريقة الأحسن (template literal):
-console.log(`السعر: ${سعر} جنيه`);</code></pre>
-        <p><code>+</code> مع نص بيربط، مش بيجمع. و<code>${}</code> جوه الباكتيك (العلامة <code>`</code>)
-          بتخليك تحط متغير جوه نص من غير وجع.</p>
-        <div class="warn"><b>غلط شائع:</b> تحاول تغيّر قيمة <code>const</code> فيطلعلك
-          <code>Assignment to constant variable</code>. الحل: استخدم <code>let</code>.
-          ولو شفت <code>undefined</code>، معناها بتستخدم متغير لسه ملهوش قيمة.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٣</span> العمليات والمقارنات</summary>
-      <div class="body">
-        <pre><code>console.log(10 + 3);   // 13
-console.log(10 - 3);   // 7
-console.log(10 * 3);   // 30
-console.log(10 / 3);   // 3.3333
-console.log(10 % 3);   // 1 (باقي القسمة)
-
-// المقارنة بترجع true أو false
-console.log(5 &gt; 3);        // true
-console.log(5 === 5);      // true (يساوي في القيمة والنوع)
-console.log(5 == "5");     // true (بتقارن القيمة بس، تجنّبها)
-console.log(5 !== 4);      // true (مش يساوي)
-
-// الربط المنطقي
-console.log(5 &gt; 3 &amp;&amp; 2 &gt; 1);  // true (الاتنين صح)
-console.log(5 &gt; 3 || 2 &gt; 9);  // true (واحد منهم صح)
-console.log(!true);           // false (النفي)</code></pre>
-        <div class="note"><b>قاعدة مهمة:</b> استخدم <code>===</code> و<code>!==</code> دايمًا،
-          مش <code>==</code>. <code>==</code> بيعمل تحويل تلقائي للنوع، وده سبب أخطاء غريبة مش هتفهمها بسهولة.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٤</span> الشروط: خلي البرنامج يقرر</summary>
-      <div class="body">
-        <pre><code>let عمر = 20;
-
-if (عمر &gt;= 18) {
-  console.log("مسموح");
-} else if (عمر &gt;= 13) {
-  console.log("مسموح بشرط موافقة الأهل");
-} else {
-  console.log("غير مسموح");
-}</code></pre>
-        <p>المتصفح بيقرا من فوق لتحت، وأول شرط صح بينفذه وبيكمل، والباقي بيتجاهله.
-          ولو عايز تختار من قيم محددة، <code>switch</code> أنضف:</p>
-        <pre><code>let يوم = "الجمعة";
-
-switch (يوم) {
-  case "الجمعة":
-  case "السبت":
-    console.log("ويك إند");
-    break;
-  default:
-    console.log("يوم شغل");
-}</code></pre>
-        <div class="warn"><b>غلط شائع:</b> تنسى <code>break</code> في <code>switch</code>،
-          فالكود بينفّذ الحالات اللي بعدها كمان.</div>
-        <div class="try"><b>جرّب:</b> اكتب برنامج بياخد رقم في متغير اسمه <code>درجة</code>،
-          ويطبع «ناجح» لو ٥٠ أو أكتر و«راسب» لو أقل، وضيف «امتياز» فوق ٨٥.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٥</span> الحلقات: كرر من غير ما تكرر الكود</summary>
-      <div class="body">
-        <pre><code>// for: لما تعرف عدد التكرار
-for (let i = 1; i &lt;= 5; i++) {
-  console.log("الرقم " + i);
-}
-
-// while: لما التكرار متوقف على شرط
-let عداد = 0;
-while (عداد &lt; 3) {
-  console.log(عداد);
-  عداد++;
-}
-
-// المرور على مصفوفة
-let لغات = ["HTML", "CSS", "JavaScript"];
-for (let لغة of لغات) {
-  console.log(لغة);
-}</code></pre>
-        <p>في <code>for (let i = 1; i &lt;= 5; i++)</code>: <code>i = 1</code> البداية،
-          <code>i &lt;= 5</code> الشرط اللي بيفضل يشتغل طول ما هو صح، <code>i++</code> بيزود واحد بعد كل لفة.</p>
-        <div class="warn"><b>غلط شائع وخطير:</b> حلقة <code>while</code> من غير ما تغيّر الشرط جواها،
-          زي إنك تنسى <code>عداد++</code>. الصفحة هتعلّق، والمتصفح هيقفلك التاب.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٦</span> الدوال: كود ليه اسم، بتستخدمه وقت ما تحب</summary>
-      <div class="body">
-        <pre><code>// تعريف
-function جمع(أ, ب) {
-  return أ + ب;
-}
-
-console.log(جمع(2, 3));   // 5
-
-// دالة بتنفذ فعل
-function رحّب(اسم) {
-  console.log("أهلًا " + اسم);
-}
-رحّب("منّة");
-
-// طريقة حديثة ومختصرة
-const طرح = (أ, ب) =&gt; أ - ب;
-console.log(طرح(10, 4));  // 6</code></pre>
-        <p><code>return</code> بترجّع النتيجة وتوقف الدالة. لو مفيش <code>return</code>،
-          الدالة بترجع <code>undefined</code>. والدالة اللي بترجع قيمة تقدر تستخدمها جوه دالة تانية،
-          وده اللي بيبني البرامج الكبيرة.</p>
-        <div class="note"><b>ليه الدوال مهمة؟</b> عشان متكتبش نفس الكود ١٠ مرات. تكتبه مرة وتنادي عليه،
-          ولو فيه غلط تصلّحه في مكان واحد.</div>
-        <div class="try"><b>جرّب:</b> اعمل دالة <code>احسب_الضريبة(سعر)</code> بترجع السعر + ١٤٪،
-          وجربها على ١٠٠ و٢٥٠.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٧</span> المصفوفات والكائنات</summary>
-      <div class="body">
-        <p>المصفوفة قائمة مرتبة، والكائن بيوصف حاجة واحدة بخصائصها:</p>
-        <pre><code>let أسماء = ["منّة", "سارة", "علي"];
-console.log(أسماء[0]);       // منّة (العد من صفر)
-console.log(أسماء.length);   // 3
-
-أسماء.push("نور");           // ضيف في الآخر
-أسماء.pop();                 // شيل من الآخر
-
-let طالب = {
-  الاسم: "منّة",
-  العمر: 26,
-  المهارات: ["HTML", "CSS"]
-};
-
-console.log(طالب.الاسم);        // منّة
-console.log(طالب["العمر"]);      // 26
-console.log(طالب.المهارات[1]);   // CSS</code></pre>
-        <p>وعشان تمر على كل عناصر مصفوفة وتعمل عليها حاجة، فيه طرق مختصرة:</p>
-        <pre><code>let أرقام = [1, 2, 3, 4];
-
-let مضاعف = أرقام.map(function (ن) { return ن * 2; });
-console.log(مضاعف);   // [2, 4, 6, 8]
-
-let كبيرة = أرقام.filter(function (ن) { return ن &gt; 2; });
-console.log(كبيرة);   // [3, 4]</code></pre>
-        <div class="note"><b>العد من صفر:</b> أول عنصر في المصفوفة رقمه ٠ مش ١.
-          ده سبب أغلب أخطاء «ليه العنصر الغلط ظهر».</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٨</span> التعامل مع الصفحة: أول تطبيق حقيقي</summary>
-      <div class="body">
-        <p>عشان JavaScript تغيّر حاجة في الصفحة، لازم تمسك العنصر الأول.
-          بندور عليه بـ <code>document.querySelector</code> بنفس طريقة محددات CSS:</p>
-        <pre><code>let عنوان = document.querySelector("h1");
-عنوان.textContent = "النص اتغير من JavaScript";
-
-let زرار = document.querySelector("#زر");
-زرار.addEventListener("click", function () {
-  console.log("اتدوس");
-});</code></pre>
-        <p>ده مثال كامل شغال: عداد بيزيد مع كل دوسة.</p>
-        <pre><code>&lt;h2&gt;العداد: &lt;span id="عدد"&gt;0&lt;/span&gt;&lt;/h2&gt;
-&lt;button id="زود"&gt;زوّد&lt;/button&gt;
-
-&lt;script&gt;
-  let عدد = 0;
-  let العنصر = document.querySelector("#عدد");
-  let زرار = document.querySelector("#زود");
-
-  زرار.addEventListener("click", function () {
-    عدد = عدد + 1;
-    العنصر.textContent = عدد;
-  });
-&lt;/script&gt;</code></pre>
-        <p>انسخ الكود ده في ملف، وافتحه في المتصفح، ودوس على الزرار. لو الرقم زاد،
-          انت عملت أول تطبيق تفاعلي بإيدك.</p>
-        <div class="warn"><b>غلط شائع:</b> <code>querySelector</code> بيرجع <code>null</code>
-          لو العنصر مش موجود، وبعدها بتطلع رسالة <code>Cannot read properties of null</code>.
-          السبب الغالب: اسم الـ id مختلف، أو السكربت شغال قبل ما العنصر يتحمّل.
-          الحل: حط السكربت في آخر الصفحة أو استخدم <code>defer</code>.</div>
-        <div class="try"><b>مشروع صغير:</b> ضيف زرار تاني اسمه «صفّر» بيرجع العداد لصفر.
-          لو ظبط، انت فهمت المتغيرات والدوال والأحداث كلهم في مثال واحد.</div>
-      </div>
-    </details>
-  </section>
-  <section class="block" id="tools">
-    <h2>الأدوات اللي بتشتغل بيها</h2>
-    <p class="sub">٨ أدوات. الفرق بين مبتدئ وواحد شغال مش بس الكود، هو الأدوات. كل أداة: إيه هي، ليه، وإزاي تبدأ.</p>
-
-    <details class="lesson">
-      <summary><span class="num">١</span> محرر الكود: VS Code</summary>
-      <div class="body">
-        <p><strong>إيه هو:</strong> برنامج بتكتب فيه الكود. مش Word، لأنه بيفهم الكود: بيلوّن الأجزاء،
-          وبيقولك على الغلط، وبيشتغل مع كل اللغات.</p>
-        <p><strong>ليه:</strong> الكتابة في Notepad بتخليك تدور على الغلط بعينك. VS Code مجاني،
-          وأشهر محرر في العالم، وكل شروح الإنترنت مبنية عليه.</p>
-        <p><strong>إزاي تبدأ:</strong></p>
-        <ul>
-          <li>نزّله من <a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a>.</li>
-          <li>افتح فولدر المشروع: <code>File &gt; Open Folder</code>. اشتغل على فولدر مش ملفات متفرقة.</li>
-          <li>نزّل إضافة <strong>Live Server</strong>: بتفتح صفحتك في المتصفح وبتحدّث نفسها مع كل حفظ.</li>
-          <li>جرّب <code>Ctrl + S</code> حفظ، <code>Ctrl + /</code> تعليق، و<code>Alt + Shift + F</code> ترتيب الكود.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٢</span> أدوات المتصفح (DevTools)</summary>
-      <div class="body">
-        <p><strong>إيه هي:</strong> أدوات مدمجة في كل متصفح، بتفتحها بـ F12 أو كليك يمين ثم <em>Inspect</em>.
-          فيها <strong>Elements</strong> للـ HTML وCSS، و<strong>Console</strong> للأوامر والأخطاء،
-          و<strong>Network</strong> لكل ملف بيتحمّل.</p>
-        <p><strong>ليه:</strong> دي أهم أداة في شغلك. منها بتعرف ليه لون مش ظاهر، وإيه الخطأ اللي وقّف السكربت.
-          من غيرها انت بتخمّن.</p>
-        <ul>
-          <li>دوس على سهم الاختيار، وبعدها دوس على أي عنصر في الصفحة.</li>
-          <li>غيّر لون من تاب Styles وشوف التغيير فورًا. التغيير مؤقت ومش بيتحفظ، فآمن للتجربة.</li>
-          <li>دوس أيقونة الموبايل (Ctrl + Shift + M) لتجربة شكل الصفحة على شاشة صغيرة.</li>
-        </ul>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٣</span> التيرمنال (سطر الأوامر)</summary>
-      <div class="body">
-        <p><strong>إيه هو:</strong> نافذة بتكتب فيها أوامر نصية بدل ما تدوس أيقونات. في VS Code فيه تيرمنال مدمج:
-          <code>Terminal &gt; New Terminal</code>.</p>
-        <p><strong>ليه:</strong> أدوات كتير زي Git و npm شغلها بالأوامر أسرع وأدق، وكل شرح على الإنترنت
-          بيفترض إنك تعرف تفتح تيرمنال.</p>
-        <div class="tablewrap">
-          <table>
-            <tr><th>الأمر</th><th>بيعمل إيه</th></tr>
-            <tr><td><code>pwd</code></td><td>انت في أنهي فولدر دلوقتي</td></tr>
-            <tr><td><code>ls</code></td><td>اعرض محتويات الفولدر (ويندوز: <code>dir</code>)</td></tr>
-            <tr><td><code>cd اسم-الفولدر</code></td><td>ادخل فولدر</td></tr>
-            <tr><td><code>cd ..</code></td><td>اطلع لفولدر فوق</td></tr>
-            <tr><td><code>mkdir اسم</code></td><td>اعمل فولدر جديد</td></tr>
-          </table>
-        </div>
-        <div class="warn"><b>خد بالك:</b> الأوامر دي بتغيّر ملفات فعلًا. متكتبش أمر مش فاهمه،
-          خصوصًا أي أمر فيه كلمة <code>rm</code> (حذف).</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٤</span> Git: تاريخ شغلك</summary>
-      <div class="body">
-        <p><strong>إيه هو:</strong> نظام بيحفظ نسخ من مشروعك مع الوقت. كل نسخة اسمها <em>commit</em>،
-          وبتقدر ترجع لأي نسخة قديمة لو خربت حاجة.</p>
-        <p><strong>ليه:</strong> من غير Git، أول ما تكسر حاجة في مشروع كبير مش هتعرف ترجع.
-          وكل شركة بتشتغل بيه، فهو مش اختياري.</p>
-        <pre><code>git init                       # ابدأ تتبع المشروع
-git add .                      # جهّز كل التغييرات
-git commit -m "أول نسخة"       # احفظ نسخة برسالة توضح عملت إيه
-git log --oneline              # شوف تاريخ النسخ</code></pre>
-        <p>نزّله من <a href="https://git-scm.com/" target="_blank" rel="noopener">git-scm.com</a>.
-          وبعد أول مشروع اتعلم <code>git status</code> و<code>git diff</code>، هما اللي بيقولولك إيه اللي اتغير.</p>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٥</span> GitHub: مكان مشاريعك على الإنترنت</summary>
-      <div class="body">
-        <p><strong>إيه هو:</strong> موقع بيستضيف مشاريع Git بتاعتك. بترفع مشروعك فيبقى عنده لينك،
-          وتقدر تشاركه مع أي حد وتشتغل مع فريق.</p>
-        <p><strong>ليه:</strong> ده ملفك الشخصي الحقيقي كمبرمج. أي حد بيسأل «وريني شغلك»، بتفتح له حسابك.
-          وفيه GitHub Pages بيستضيف صفحة ثابتة مجانًا.</p>
-        <ul>
-          <li>اعمل حساب على <a href="https://github.com/" target="_blank" rel="noopener">github.com</a>.</li>
-          <li>اعمل مستودع جديد (New repository)، وبعدين اربطه بمشروعك:</li>
-        </ul>
-        <pre><code>git remote add origin https://github.com/USERNAME/REPO.git
-git branch -M main
-git push -u origin main</code></pre>
-        <div class="note"><b>نصيحة:</b> اكتب وصف قصير لكل مشروع (README) بيقول إيه هو وإزاي يتفتح.
-          المشروع اللي بلا وصف محدش بيفتحه.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٦</span> Node.js و npm</summary>
-      <div class="body">
-        <p><strong>إيه هما:</strong> Node.js بيخلي JavaScript تشتغل برّه المتصفح (على جهازك أو على سيرفر).
-          وnpm مدير الحزم: بيجيب لك مكتبات جاهزة لمشروعك بأمر واحد.</p>
-        <p><strong>ليه:</strong> هتحتاجهم لما تبدأ مشاريع حديثة أو تكتب باك إند بـ JavaScript.
-          مش محتاجهم في أول أسبوعين.</p>
-        <pre><code>node -v            # شوف إنه متسطب
-npm init -y        # ابدأ مشروع فيه package.json
-npm install اسم-الحزمة</code></pre>
-        <p>نزّل Node من <a href="https://nodejs.org/" target="_blank" rel="noopener">nodejs.org</a> (نسخة LTS).</p>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٧</span> النشر: خلي صفحتك على الإنترنت</summary>
-      <div class="body">
-        <p><strong>إيه هي:</strong> الاستضافة. انت كاتب ملفات على جهازك، وعشان أي حد يفتحها محتاج مكان
-          على الإنترنت بيقدّم الملفات دي للمتصفحات.</p>
-        <p><strong>ليه:</strong> الصفحة اللي على جهازك محدش يشوفها. أول ما تنشرها بلينك، بتبقى حاجة حقيقية
-          تقدر تبعتها لحد.</p>
-        <div class="tablewrap">
-          <table>
-            <tr><th>الخدمة</th><th>مناسبة لإيه</th><th>الطريقة</th></tr>
-            <tr><td>Netlify</td><td>أي موقع ملفات ثابتة (HTML/CSS/JS)</td><td>تسحب فولدر أو ملف zip على الموقع</td></tr>
-            <tr><td>GitHub Pages</td><td>مشروع موجود على GitHub</td><td>تفعّل Pages من إعدادات المستودع</td></tr>
-            <tr><td>Vercel</td><td>مشاريع فيها أدوات بناء حديثة</td><td>تربط حساب GitHub</td></tr>
-          </table>
-        </div>
-        <div class="note"><b>لاحظ:</b> النشر المجاني ده للمواقع الثابتة. أي حاجة محتاجة سيرفر وقاعدة بيانات
-          ليها خطط مجانية محدودة، وهتتعلمها في مرحلة الباك إند.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٨</span> حاجات اختيارية بتفرق بعدين</summary>
-      <div class="body">
-        <ul>
-          <li><strong>Figma:</strong> لتصميم الشكل قبل ما تكتب كود.</li>
-          <li><strong>خطوط النظام:</strong> كل الأجهزة عندها خطوط عربية مقروءة، مش محتاج تحمّل خط من الإنترنت.</li>
-          <li><strong>دفتر ملاحظات (Notion أو أي حاجة):</strong> تكتب فيه اللي اتعلمته وأخطاءك.
-            مراجعة أسبوعية بـ ١٠ دقايق بتوفر ساعات.</li>
-        </ul>
-        <div class="try"><b>الترتيب الصح:</b> VS Code، وبعده أدوات المتصفح، وبعدهم Git.
-          متحمّلش ١٠ برامج في يوم واحد.</div>
-      </div>
-    </details>
-  </section>
-
-  <section class="block" id="projects">
-    <h2>مشاريع تبنيها بإيدك</h2>
-    <p class="sub">٦ مشاريع من الأسهل للأصعب. كل مشروع بيستخدم اللي قبله وبيضيف حاجة جديدة.</p>
-
-    <details class="lesson">
-      <summary><span class="num">١</span> صفحة تعريف شخصية · يوم واحد</summary>
-      <div class="body">
-        <p>صفحة واحدة فيها اسمك، نبذة، صورة، ومهاراتك، ولينك للتواصل.</p>
-        <ol>
-          <li>اعمل فولدر اسمه <code>about-me</code>، وجواه <code>index.html</code> و<code>style.css</code>.</li>
-          <li>اكتب الهيكل: <code>header</code> فيه اسمك وصورتك، و<code>main</code> فيه نبذة وقائمة مهارات.</li>
-          <li>حط صورة شخصية بـ <code>&lt;img&gt;</code> مع <code>alt</code> واضح.</li>
-          <li>خلّي الخط مقروء: <code>font-size: 18px</code> و<code>line-height: 1.8</code>.</li>
-          <li>ظبط العرض على الموبايل: الصفحة متطلعش أوسع من الشاشة.</li>
-        </ol>
-        <p><strong>هتتعلم:</strong> الهيكل، الصور، المسارات، والخطوط والألوان.</p>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٢</span> صفحة هبوط (Landing Page) · ٢ لـ ٣ أيام</summary>
-      <div class="body">
-        <p>صفحة بتعرّف بمنتج أو خدمة: عنوان كبير، وصف قصير، صورة، مميزات في كروت، وزرار.</p>
-        <ol>
-          <li>قسّم الصفحة: هيدر، قسم رئيسي، قسم مميزات بـ ٣ كروت، فوتر.</li>
-          <li>الهيدر بـ Flexbox: اللوجو في جهة واللينكات في الجهة التانية.</li>
-          <li>الكروت بـ <code>display: grid; grid-template-columns: repeat(3, 1fr);</code>، وعلى الموبايل عمود واحد.</li>
-          <li>اختار لون أساسي واحد واستخدمه في الأزرار والعناوين بس.</li>
-          <li>ضيف مسافات سخية بين الأقسام تخلي الشكل مريح.</li>
-        </ol>
-        <p><strong>هتتعلم:</strong> التخطيط، الأقسام، الشبكة (Grid)، والتصميم المتجاوب.</p>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٣</span> آلة حاسبة · ٣ أيام</summary>
-      <div class="body">
-        <p>شاشة، أزرار أرقام وعمليات، والنتيجة تظهر أول ما تدوس.</p>
-        <ol>
-          <li>اعمل الشاشة والأزرار بـ HTML، وظبطهم بشبكة CSS.</li>
-          <li>كل زرار رقم بيضيف الرقم على النص اللي في الشاشة.</li>
-          <li>خزّن العملية (جمع/طرح/ضرب/قسمة) في متغير لما تتدوس.</li>
-          <li>زرار يساوي: حوّل النص لرقم بـ <code>Number()</code>، نفّذ العملية، واعرض الناتج.</li>
-          <li>زرار مسح بيرجع كل حاجة للحالة الأولى.</li>
-        </ol>
-        <p><strong>هتتعلم:</strong> المتغيرات، الدوال، الأحداث، وتحويل النصوص لأرقام.</p>
-        <div class="warn"><b>هتقع في الغلط ده:</b> لو جمعت نصين بـ <code>+</code> هتلاقي «2»+«3» = «23».
-          الحل: حوّل لرقم الأول.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٤</span> قائمة مهام (To-Do) · ٤ لـ ٥ أيام</summary>
-      <div class="body">
-        <p>تكتب مهمة، تضاف في القائمة، تقدر تعلّم عليها كخلصت أو تمسحها،
-          ولو قفلت الصفحة وفتحتها تاني المهام موجودة.</p>
-        <ol>
-          <li>حقل إدخال وزرار إضافة وقائمة <code>ul</code> فاضية.</li>
-          <li>لما تتدوس «إضافة»، اعمل عنصر <code>li</code> جديد وحطه في القائمة.</li>
-          <li>حط في كل <code>li</code> زرار «مسح» يمسح العنصر نفسه.</li>
-          <li>خزّن المهام في مصفوفة، وبعد كل تغيير احفظها:
-            <code>localStorage.setItem("tasks", JSON.stringify(مصفوفة))</code>.</li>
-          <li>أول ما الصفحة تفتح، اقرا المهام من <code>localStorage</code> وارجع اعرضها.</li>
-        </ol>
-        <p><strong>هتتعلم:</strong> المصفوفات، إنشاء عناصر بالكود، الأحداث، وحفظ البيانات في المتصفح.</p>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٥</span> صفحة طقس ببيانات حقيقية · ٣ لـ ٤ أيام</summary>
-      <div class="body">
-        <p>تكتب اسم مدينة، والصفحة تجيب درجة الحرارة والجو من خدمة على الإنترنت وتعرضهم.</p>
-        <ol>
-          <li>سجّل في خدمة طقس مجانية (زي OpenWeatherMap) وخد مفتاح API.</li>
-          <li>جرّب الطلب في المتصفح الأول، وشوف شكل البيانات اللي بترجع.</li>
-          <li>في الكود استخدم <code>fetch</code>:</li>
-        </ol>
-        <pre><code>fetch("https://api.example.com/data?city=Cairo")
-  .then(res =&gt; res.json())
-  .then(data =&gt; console.log(data));</code></pre>
-        <ol start="4">
-          <li>خد القيم اللي محتاجها من الرد واعرضها في الصفحة.</li>
-          <li>اعمل حالة «جاري التحميل» وحالة «المدينة مش موجودة».</li>
-        </ol>
-        <p><strong>هتتعلم:</strong> الـ API، الطلبات غير المتزامنة، والتعامل مع بيانات جاهزة.</p>
-        <div class="warn"><b>خد بالك:</b> متحطش مفتاح API في كود بيتنشر على GitHub للعامة،
-          أو حد يقدر يستخدمه بدالك.</div>
-      </div>
-    </details>
-
-    <details class="lesson">
-      <summary><span class="num">٦</span> موقع صغير من ٣ صفحات + نشره · أسبوع</summary>
-      <div class="body">
-        <p>موقع كامل: صفحة رئيسية، صفحة عن، صفحة تواصل. نفس الهيدر والفوتر في التلاتة،
-          وملف CSS واحد، وقائمة موبايل بتفتح وتقفل.</p>
-        <ol>
-          <li>اعمل التلات ملفات: <code>index.html</code>، <code>about.html</code>، <code>contact.html</code>.</li>
-          <li>انسخ نفس الهيدر والفوتر في التلاتة، وغيّر اللينك النشط في كل صفحة.</li>
-          <li>ملف <code>style.css</code> واحد للكل، وملف <code>app.js</code> واحد للقائمة.</li>
-          <li>الفورم في صفحة التواصل: اسم وإيميل ورسالة، مع <code>required</code>.</li>
-          <li>انشر الموقع على Netlify (فولدر أو zip)، وجرّبه على الموبايل.</li>
-          <li>حط اللينك في وصف مشروعك على GitHub.</li>
-        </ol>
-        <p><strong>هتتعلم:</strong> تنظيم مشروع كامل، إعادة استخدام الملفات، والنشر.</p>
-        <div class="try"><b>ده مشروع التخرج من المرحلة الأولى.</b> لو خلصته بجد،
-          انت جاهز تبدأ مسار React أو Node.js من غير ما تتوه.</div>
-      </div>
-    </details>
-
-    <h3>قواعد بتخلي مشروعك يبان شغل حقيقي</h3>
-    <ul class="checklist">
-      <li>كل مشروع في فولدر لوحده، وله اسم واضح بالإنجليزي.</li>
-      <li>الملفات منظمة: <code>index.html</code> و<code>style.css</code> و<code>app.js</code>، وصور في فولدر <code>images</code>.</li>
-      <li>الصفحة شغالة على الموبايل قبل ما تعتبرها خلصت.</li>
-      <li>كل صورة ليها <code>alt</code>، وكل فورم فيه <code>label</code>.</li>
-      <li>README قصير: المشروع بيعمل إيه، وإزاي يتفتح، ولينك النسخة المنشورة.</li>
-    </ul>
-  </section>
-
-  <section class="block" id="plan">
-    <h2>خطة ١٢ أسبوع</h2>
-    <p class="sub">ساعة ونص في اليوم، ٥ أيام في الأسبوع. اليومين الباقيين مراجعة أو راحة.</p>
+<section class="block" id="plan">
+    <h2>خطة 12 أسبوع</h2>
+    <p class="sub">ساعة ونص في اليوم، 5 أيام في الأسبوع. اليومين الباقيين مراجعة أو راحة.</p>
     <div class="tablewrap">
       <table>
         <tr><th>الأسبوع</th><th>اللي هتعمله</th><th>الناتج</th></tr>
@@ -1199,15 +309,14 @@ npm install اسم-الحزمة</code></pre>
     <ul class="checklist">
       <li><strong>اكتب الكود بإيدك.</strong> مفيش نسخ ولصق في مرحلة التعلم.</li>
       <li><strong>غلط واصلّح.</strong> الخطأ اللي حلّيته بنفسك بيفضل في دماغك سنين.</li>
-      <li><strong>قسّم الجلسة:</strong> ٥ دقايق مراجعة، ٤٠ دقيقة تعلم، ٣٠ دقيقة تطبيق، ٥ دقايق تلخيص.</li>
+      <li><strong>قسّم الجلسة:</strong> 5 دقايق مراجعة، 40 دقيقة تعلم، 30 دقيقة تطبيق، 5 دقايق تلخيص.</li>
       <li><strong>علّم حد.</strong> لو شرحت الدرس لحد تاني، هتكتشف اللي انت مش فاهمه.</li>
       <li><strong>متقارنش نفسك بحد.</strong> في ناس بدأت قبلك بسنتين، ده مش مقياس.</li>
     </ul>
     <div class="note"><b>لو حسيت إنك مش فاهم:</b> ده طبيعي جدًا في أول شهرين. ارجع للدرس اللي قبله،
       واكتب المثال تاني بإيدك. المشكلة غالبًا في خطوة سابقة مش في الحالية.</div>
   </section>
-
-  <section class="block" id="faq">
+<section class="block" id="faq">
     <h2>أسئلة بتتكرر</h2>
     <details class="lesson">
       <summary><span class="num">؟</span> محتاج إنجليزي كويس؟</summary>
@@ -1243,8 +352,7 @@ npm install اسم-الحزمة</code></pre>
       </div>
     </details>
   </section>
-
-  <section class="block" id="sources">
+<section class="block" id="sources">
     <h2>مصادر مجانية تعتمد عليها</h2>
     <ul>
       <li><a href="https://developer.mozilla.org/ar/" target="_blank" rel="noopener">MDN Web Docs بالعربي</a> — المرجع الرسمي لأي وسم أو خاصية في الويب.</li>
@@ -1257,15 +365,14 @@ npm install اسم-الحزمة</code></pre>
       <a class="btn ghost" href="#projects">شوف المشاريع</a>
     </div>
   </section>
-
 </main>
-
 <footer>
   <div class="wrap">
-    <p><strong>الزيرو</strong> — صفحة تعليمية مجانية، مفيش إعلانات ومفيش تسجيل. اتعملت عشان تبدأ من مكان واحد مرتب.</p>
-    <p>المصادر التقنية للتفاصيل: MDN وW3Schools. آخر تحديث: ديسمبر ٢٠٢٦.</p>
+    <p><strong>الزيرو</strong> — موقع تعليمي مجاني من الصفر، مفيش إعلانات ومفيش تسجيل.</p>
+    <p>المصادر التقنية: MDN وW3Schools والتوثيق الرسمي لكل لغة. آخر تحديث: ديسمبر 2026.</p>
   </div>
 </footer>
-
+<script src="site.js" defer></script>
+<script src="search-index.js" defer></script>
 </body>
 </html>

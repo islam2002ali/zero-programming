@@ -1,0 +1,167 @@
+// موقع الزيرو — كل حاجة محلية، مفيش أي طلب لسيرفر برّه
+(function () {
+  var root = document.documentElement;
+
+  /* ---------- الوضع الليلي ---------- */
+  var THEME_KEY = "zero-theme";
+  function applyTheme(t) {
+    if (t === "dark") root.setAttribute("data-theme", "dark");
+    else root.removeAttribute("data-theme");
+    var b = document.getElementById("themeBtn");
+    if (b) b.textContent = t === "dark" ? "☀︎ نهاري" : "☾ ليلي";
+  }
+  var savedTheme = "light";
+  try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch (e) {}
+  applyTheme(savedTheme);
+
+  /* ---------- الهيدر: بحث + زرار الوضع ---------- */
+  function buildHeaderTools() {
+    var nav = document.querySelector("nav.mainnav");
+    if (!nav) return;
+    var box = document.createElement("div");
+    box.className = "htools";
+    box.innerHTML =
+      '<input id="searchBox" type="search" placeholder="دوّر في الموقع…" aria-label="بحث">' +
+      '<button id="themeBtn" type="button" class="tbtn">☾ ليلي</button>' +
+      '<div id="searchOut" class="searchout" hidden></div>';
+    nav.parentNode.insertBefore(box, nav.nextSibling);
+
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+
+    var input = document.getElementById("searchBox");
+    var out = document.getElementById("searchOut");
+    var index = window.ZERO_INDEX || [];
+
+    function render(q) {
+      q = q.trim().toLowerCase();
+      if (q.length < 2 || !index.length) { out.hidden = true; out.innerHTML = ""; return; }
+      var hits = index.filter(function (item) {
+        return (item.t + " " + item.s).toLowerCase().indexOf(q) !== -1;
+      }).slice(0, 8);
+      if (!hits.length) {
+        out.innerHTML = '<div class="nores">مفيش نتيجة. جرّب كلمة تانية.</div>';
+      } else {
+        out.innerHTML = hits.map(function (h) {
+          return '<a href="' + h.u + '"><b>' + h.t + '</b><span>' + h.p + "</span></a>";
+        }).join("");
+      }
+      out.hidden = false;
+    }
+
+    input.addEventListener("input", function () { render(input.value); });
+    input.addEventListener("focus", function () { if (input.value) render(input.value); });
+    document.addEventListener("click", function (e) {
+      if (!box.contains(e.target)) out.hidden = true;
+    });
+  }
+
+  /* ---------- زرار نسخ الكود ---------- */
+  function addCopyButtons() {
+    var pres = document.querySelectorAll("pre");
+    Array.prototype.forEach.call(pres, function (pre) {
+      if (pre.parentNode.classList && pre.parentNode.classList.contains("prewrap")) return;
+      var wrap = document.createElement("div");
+      wrap.className = "prewrap";
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copybtn";
+      btn.textContent = "نسخ";
+      btn.addEventListener("click", function () {
+        var text = pre.innerText;
+        function done() { btn.textContent = "تم النسخ ✓"; setTimeout(function () { btn.textContent = "نسخ"; }, 1600); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, fallback);
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta); done();
+        }
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  /* ---------- تتبع التقدم ---------- */
+  var PKEY = "zero-progress-v1";
+  var prog = {};
+  try { prog = JSON.parse(localStorage.getItem(PKEY) || "{}"); } catch (e) { prog = {}; }
+  function saveProg() { try { localStorage.setItem(PKEY, JSON.stringify(prog)); } catch (e) {} }
+
+  function addProgress() {
+    var lessons = document.querySelectorAll("[data-lesson]");
+    if (!lessons.length) return;
+    Array.prototype.forEach.call(lessons, function (el) {
+      var id = el.getAttribute("data-lesson");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "done";
+      var label = el.tagName === "DETAILS" ? el.querySelector("summary") : null;
+      function paint() {
+        btn.textContent = prog[id] ? "خلصت ✓" : "علّم كخلص";
+        btn.classList.toggle("is-done", !!prog[id]);
+      }
+      btn.addEventListener("click", function (e) {
+        e.preventDefault(); e.stopPropagation();
+        prog[id] = !prog[id]; saveProg(); paint(); paintBar();
+      });
+      paint();
+      if (label) label.appendChild(btn);
+      else el.insertBefore(btn, el.firstChild);
+    });
+    paintBar();
+
+    function paintBar() {
+      var bar = document.getElementById("progress");
+      if (!bar) return;
+      var total = lessons.length, done = 0;
+      Array.prototype.forEach.call(lessons, function (el) {
+        if (prog[el.getAttribute("data-lesson")]) done++;
+      });
+      var pct = Math.round((done / total) * 100);
+      bar.innerHTML = '<span class="pbar"><span style="width:' + pct + '%"></span></span>' +
+        '<span class="ptext">' + done + " من " + total + " (" + pct + "%)</span>";
+    }
+  }
+
+  /* ---------- الفهرس الجانبي ---------- */
+  function buildToc() {
+    var toc = document.getElementById("toc");
+    if (!toc) return;
+    var heads = document.querySelectorAll("main h2[id]");
+    if (!heads.length) { toc.parentNode.style.display = "none"; return; }
+    var html = '<div class="toctitle">محتويات الصفحة</div><ul>';
+    Array.prototype.forEach.call(heads, function (h) {
+      html += '<li><a href="#' + h.id + '">' + h.textContent.trim() + "</a></li>";
+    });
+    toc.innerHTML = html + "</ul>";
+    var links = toc.querySelectorAll("a");
+    function onScroll() {
+      var pos = window.scrollY + 120, cur = null;
+      Array.prototype.forEach.call(heads, function (h) { if (h.offsetTop <= pos) cur = h.id; });
+      Array.prototype.forEach.call(links, function (a) {
+        a.classList.toggle("on", a.getAttribute("href") === "#" + cur);
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* ---------- تشغيل ---------- */
+  function init() {
+    buildHeaderTools();
+    applyTheme((function () { try { return localStorage.getItem(THEME_KEY) || "light"; } catch (e) { return "light"; } })());
+    addCopyButtons();
+    addProgress();
+    buildToc();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
