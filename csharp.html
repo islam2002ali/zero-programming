@@ -173,7 +173,7 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l1" data-lesson="csharp-1">
-  <h2>1) إيه هي، وبقت فين في السوق</h2>
+  <h2 id="t-l1">1) إيه هي، وبقت فين في السوق</h2>
   <p>لغة مايكروسوفت على منصة .NET. قوية ومنظمة وبتستخدم في تطبيقات ويندوز والألعاب (Unity) وخدمات الويب الكبيرة.</p>
   <p><strong>بتستخدم في:</strong></p>
   <ul><li>تطبيقات ويندوز وسطح المكتب</li><li>ألعاب Unity</li><li>خدمات ويب بـ ASP.NET Core</li><li>أنظمة شركات على Azure</li></ul>
@@ -181,13 +181,13 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l2" data-lesson="csharp-2">
-  <h2>2) تنزيلها وتشغيل أول ملف</h2>
+  <h2 id="t-l2">2) تنزيلها وتشغيل أول ملف</h2>
   <p><strong>تشغيل</strong></p><pre><code>dotnet run</code></pre><p><strong>مشروع جديد</strong></p><pre><code>dotnet new console</code></pre><p><strong>بناء</strong></p><pre><code>dotnet build</code></pre>
   <div class="note"><b>قاعدة:</b> اشتغل في فولدر واحد للمشروع، وسمّي الملفات بأسماء إنجليزي بدون مسافات.</div>
 </section>
 
 <section class="block" id="l3" data-lesson="csharp-3">
-  <h2>3) أول كود ليك</h2>
+  <h2 id="t-l3">3) أول كود ليك</h2>
   <p>اكتب ده بإيدك من غير نسخ. لو طلع نفس النتيجة، انت بدأت رسميًا.</p>
   <div class="file">Program.cs</div>
   <pre><code>var اسم = "منّة";
@@ -201,29 +201,29 @@ for (var i = 1; i &lt;= 3; i++)
 </section>
 
 <section class="block" id="l4" data-lesson="csharp-4">
-  <h2>4) الأساسيات اللي لازم تعرفها</h2>
+  <h2 id="t-l4">4) الأساسيات اللي لازم تعرفها</h2>
   <ul><li>الأنواع: int، double، bool، string</li><li>المتغيرات <code>var</code> والأنواع الصريحة</li><li>الشروط والحلقات</li><li>الدوال و<code>return</code></li><li>المصفوفات و<code>List&lt;T&gt;</code></li><li>الكائنات: class وproperties</li></ul>
 </section>
 
 <section class="block" id="l5" data-lesson="csharp-5">
-  <h2>5) المتقدم</h2>
+  <h2 id="t-l5">5) المتقدم</h2>
   <ul><li>LINQ للاستعلام على البيانات</li><li>async/await والتزامن</li><li>واجهات ووراثة</li><li>Entity Framework وقواعد البيانات</li><li>ASP.NET Core: API وواجهات</li><li>الاختبارات بـ xUnit</li></ul>
 </section>
 
 <section class="block" id="l6" data-lesson="csharp-6">
-  <h2>6) مشاريع تعملها</h2>
+  <h2 id="t-l6">6) مشاريع تعملها</h2>
   <ol><li>تطبيق كونسول لإدارة مهام</li><li>API بـ ASP.NET Core</li><li>لعبة صغيرة بـ Unity</li><li>أداة تقرا ملفات وتعمل تقرير</li></ol>
   <div class="try"><b>قاعدة:</b> مشروع واحد كامل أحسن من 5 مشاريع نص نص. اختار واحد وخلّصه وانشره.</div>
 </section>
 
 <section class="block" id="l7" data-lesson="csharp-7">
-  <h2>7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
+  <h2 id="t-l7">7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
   <ul class="checklist"><li>بتستخدم LINQ و async/await طبيعي</li><li>بتفصل الطبقات وتكتب اختبارات</li><li>بتفهم EF Core والـ migrations</li><li>بتعرف تنشر خدمة على Azure أو IIS</li><li>بتتعامل مع NuGet والحزم بثبات</li></ul>
   <div class="note"><b>وعلامة كمان:</b> لو حد أدالك مشروع مش من كورس، وقدرت تقسّمه وتنفذه لوحدك من غير ما تسأل على كل خطوة، يبقى وصلت.</div>
 </section>
 
 <section class="block" id="l8" data-lesson="csharp-8">
-  <h2>8) تمارين وتحديات</h2>
+  <h2 id="t-l8">8) تمارين وتحديات</h2>
   <p class="sub">حاول تحل بنفسك الأول، وبعدين افتح الحل وقارن. مش لازم حلك يبقى زي الحل بالحرف.</p>
   <div class="ex"><h3>تمرين 1</h3><p>اطبع مجموع الأرقام من 1 لـ 100.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> Enumerable.Range أو حلقة.</p><details class="sol"><summary>شوف الحل</summary><pre><code>int sum = 0;
 for (int i = 1; i &lt;= 100; i++) sum += i;

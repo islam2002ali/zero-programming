@@ -136,7 +136,7 @@
     var toc = document.getElementById("toc");
     if (!toc) return;
     var heads = document.querySelectorAll("main h2[id]");
-    if (!heads.length) { toc.parentNode.style.display = "none"; return; }
+    if (!heads.length) { toc.style.display = "none"; return; }
     var html = '<div class="toctitle">محتويات الصفحة</div><ul>';
     Array.prototype.forEach.call(heads, function (h) {
       html += '<li><a href="#' + h.id + '">' + h.textContent.trim() + "</a></li>";

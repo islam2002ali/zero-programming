@@ -173,7 +173,7 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l1" data-lesson="dart-1">
-  <h2>1) إيه هي، وبقت فين في السوق</h2>
+  <h2 id="t-l1">1) إيه هي، وبقت فين في السوق</h2>
   <p>لغة جوجل اللي بيشتغل بيها Flutter: بتكتب كود واحد بيطلع تطبيق أندرويد وiOS وويب وويندوز في نفس الوقت.</p>
   <p><strong>بتستخدم في:</strong></p>
   <ul><li>تطبيقات موبايل بـ Flutter</li><li>تطبيقات ويب وسطح مكتب من نفس الكود</li><li>نماذج أولية سريعة</li></ul>
@@ -181,13 +181,13 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l2" data-lesson="dart-2">
-  <h2>2) تنزيلها وتشغيل أول ملف</h2>
+  <h2 id="t-l2">2) تنزيلها وتشغيل أول ملف</h2>
   <p><strong>تشغيل</strong></p><pre><code>dart run first.dart</code></pre><p><strong>مشروع فلاتر</strong></p><pre><code>flutter create تطبيقي</code></pre><p><strong>تشغيل فلاتر</strong></p><pre><code>flutter run</code></pre>
   <div class="note"><b>قاعدة:</b> اشتغل في فولدر واحد للمشروع، وسمّي الملفات بأسماء إنجليزي بدون مسافات.</div>
 </section>
 
 <section class="block" id="l3" data-lesson="dart-3">
-  <h2>3) أول كود ليك</h2>
+  <h2 id="t-l3">3) أول كود ليك</h2>
   <p>اكتب ده بإيدك من غير نسخ. لو طلع نفس النتيجة، انت بدأت رسميًا.</p>
   <div class="file">first.dart</div>
   <pre><code>void main() {
@@ -202,29 +202,29 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l4" data-lesson="dart-4">
-  <h2>4) الأساسيات اللي لازم تعرفها</h2>
+  <h2 id="t-l4">4) الأساسيات اللي لازم تعرفها</h2>
   <ul><li><code>var</code> و<code>final</code> و<code>const</code></li><li>الأنواع و null safety</li><li>الشروط والحلقات</li><li>الدوال والـ closures</li><li>Classes و mixins</li><li>Lists و Maps</li></ul>
 </section>
 
 <section class="block" id="l5" data-lesson="dart-5">
-  <h2>5) المتقدم</h2>
+  <h2 id="t-l5">5) المتقدم</h2>
   <ul><li>Widgets و state في Flutter</li><li>إدارة الحالة (Provider / Riverpod / Bloc)</li><li>التنقل بين الشاشات</li><li>التعامل مع APIs و JSON</li><li>الاختبارات</li><li>النشر على المتاجر</li></ul>
 </section>
 
 <section class="block" id="l6" data-lesson="dart-6">
-  <h2>6) مشاريع تعملها</h2>
+  <h2 id="t-l6">6) مشاريع تعملها</h2>
   <ol><li>تطبيق مهام</li><li>تطبيق طقس</li><li>تطبيق مطعم بقائمة وطلب</li><li>تطبيق مفكرة بصور</li></ol>
   <div class="try"><b>قاعدة:</b> مشروع واحد كامل أحسن من 5 مشاريع نص نص. اختار واحد وخلّصه وانشره.</div>
 </section>
 
 <section class="block" id="l7" data-lesson="dart-7">
-  <h2>7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
+  <h2 id="t-l7">7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
   <ul class="checklist"><li>بتفهم شجرة الـ widgets وإعادة البناء</li><li>بتدير الحالة بأداة واحدة بثبات</li><li>بتظبط الأداء وحركة الشاشات</li><li>بتختبر على أندرويد وiOS</li><li>بتنشر على المتاجر</li></ul>
   <div class="note"><b>وعلامة كمان:</b> لو حد أدالك مشروع مش من كورس، وقدرت تقسّمه وتنفذه لوحدك من غير ما تسأل على كل خطوة، يبقى وصلت.</div>
 </section>
 
 <section class="block" id="l8" data-lesson="dart-8">
-  <h2>8) تمارين وتحديات</h2>
+  <h2 id="t-l8">8) تمارين وتحديات</h2>
   <p class="sub">حاول تحل بنفسك الأول، وبعدين افتح الحل وقارن. مش لازم حلك يبقى زي الحل بالحرف.</p>
   <div class="ex"><h3>تمرين 1</h3><p>اطبع الأرقام من 1 لـ 10، والزوجي بس.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> for مع if أو where.</p><details class="sol"><summary>شوف الحل</summary><pre><code>void main() {
   for (var i = 2; i &lt;= 10; i += 2) {

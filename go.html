@@ -173,7 +173,7 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l1" data-lesson="go-1">
-  <h2>1) إيه هي، وبقت فين في السوق</h2>
+  <h2 id="t-l1">1) إيه هي، وبقت فين في السوق</h2>
   <p>لغة من جوجل، صغيرة وبسيطة وسريعة، ومصممة للسيرفرات اللي بتخدم طلبات كتير. بتتبني كملف واحد بينفّذ على أي نظام.</p>
   <p><strong>بتستخدم في:</strong></p>
   <ul><li>خدمات و APIs سريعة</li><li>أدوات DevOps (Docker وKubernetes مكتوبين بيها)</li><li>خدمات شبكات ومعالجة بيانات</li><li>أنظمة موزعة</li></ul>
@@ -181,13 +181,13 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l2" data-lesson="go-2">
-  <h2>2) تنزيلها وتشغيل أول ملف</h2>
+  <h2 id="t-l2">2) تنزيلها وتشغيل أول ملف</h2>
   <p><strong>تشغيل</strong></p><pre><code>go run first.go</code></pre><p><strong>بناء ملف تنفيذي</strong></p><pre><code>go build first.go</code></pre><p><strong>حزم</strong></p><pre><code>go mod init مشروعي</code></pre>
   <div class="note"><b>قاعدة:</b> اشتغل في فولدر واحد للمشروع، وسمّي الملفات بأسماء إنجليزي بدون مسافات.</div>
 </section>
 
 <section class="block" id="l3" data-lesson="go-3">
-  <h2>3) أول كود ليك</h2>
+  <h2 id="t-l3">3) أول كود ليك</h2>
   <p>اكتب ده بإيدك من غير نسخ. لو طلع نفس النتيجة، انت بدأت رسميًا.</p>
   <div class="file">first.go</div>
   <pre><code>package main
@@ -206,29 +206,29 @@ func main() {
 </section>
 
 <section class="block" id="l4" data-lesson="go-4">
-  <h2>4) الأساسيات اللي لازم تعرفها</h2>
+  <h2 id="t-l4">4) الأساسيات اللي لازم تعرفها</h2>
   <ul><li>المتغيرات <code>:=</code> والأنواع الصريحة</li><li>الدوال وبترجع أكتر من قيمة</li><li>الشروط والحلقات (مفيش while، بستخدم for)</li><li>المصفوفات والـ slices والـ maps</li><li>Structs بدل الكلاسات</li><li>الحزم و<code>go mod</code></li></ul>
 </section>
 
 <section class="block" id="l5" data-lesson="go-5">
-  <h2>5) المتقدم</h2>
+  <h2 id="t-l5">5) المتقدم</h2>
   <ul><li>Goroutines و channels للتزامن</li><li>Interfaces</li><li>معالجة الأخطاء بإرجاع error</li><li>الاختبارات المدمجة <code>go test</code></li><li>بناء HTTP server بـ net/http</li><li>Profiling والأداء</li></ul>
 </section>
 
 <section class="block" id="l6" data-lesson="go-6">
-  <h2>6) مشاريع تعملها</h2>
+  <h2 id="t-l6">6) مشاريع تعملها</h2>
   <ol><li>API بيرجع JSON</li><li>أداة سطر أوامر بتقرا ملف</li><li>خدمة قص روابط</li><li>مراقب مواقع بسيط</li></ol>
   <div class="try"><b>قاعدة:</b> مشروع واحد كامل أحسن من 5 مشاريع نص نص. اختار واحد وخلّصه وانشره.</div>
 </section>
 
 <section class="block" id="l7" data-lesson="go-7">
-  <h2>7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
+  <h2 id="t-l7">7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
   <ul class="checklist"><li>بتستخدم goroutines من غير ما تعمل race conditions</li><li>بتكتب اختبارات مع كل دالة تقريبًا</li><li>بتفهم interfaces وتستخدمها للفصل</li><li>بتعرف تتعامل مع أخطاء الشبكة</li><li>بتقيس الأداء قبل التحسين</li></ul>
   <div class="note"><b>وعلامة كمان:</b> لو حد أدالك مشروع مش من كورس، وقدرت تقسّمه وتنفذه لوحدك من غير ما تسأل على كل خطوة، يبقى وصلت.</div>
 </section>
 
 <section class="block" id="l8" data-lesson="go-8">
-  <h2>8) تمارين وتحديات</h2>
+  <h2 id="t-l8">8) تمارين وتحديات</h2>
   <p class="sub">حاول تحل بنفسك الأول، وبعدين افتح الحل وقارن. مش لازم حلك يبقى زي الحل بالحرف.</p>
   <div class="ex"><h3>تمرين 1</h3><p>اطبع مجموع الأرقام من 1 لـ 100.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> حلقة for ومتغير sum.</p><details class="sol"><summary>شوف الحل</summary><pre><code>package main
 

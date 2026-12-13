@@ -173,7 +173,7 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l1" data-lesson="javascript-1">
-  <h2>1) إيه هي، وبقت فين في السوق</h2>
+  <h2 id="t-l1">1) إيه هي، وبقت فين في السوق</h2>
   <p>اللغة الوحيدة اللي بتشتغل في كل المتصفحات. بها بتخلي أي صفحة تتفاعل، وبـ Node.js بتشتغل في السيرفر كمان، فبتقدر تبني موقع كامل بلغة واحدة.</p>
   <p><strong>بتستخدم في:</strong></p>
   <ul><li>تفاعل الصفحات (DOM والأحداث)</li><li>واجهات حديثة بـ React و Vue</li><li>باك إند بـ Node.js</li><li>تطبيقات موبايل بـ React Native</li></ul>
@@ -181,13 +181,13 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l2" data-lesson="javascript-2">
-  <h2>2) تنزيلها وتشغيل أول ملف</h2>
+  <h2 id="t-l2">2) تنزيلها وتشغيل أول ملف</h2>
   <p><strong>شغّل ملف</strong></p><pre><code>node app.js</code></pre><p><strong>مشروع جديد</strong></p><pre><code>npm init -y</code></pre><p><strong>مكتبة</strong></p><pre><code>npm install axios</code></pre>
   <div class="note"><b>قاعدة:</b> اشتغل في فولدر واحد للمشروع، وسمّي الملفات بأسماء إنجليزي بدون مسافات.</div>
 </section>
 
 <section class="block" id="l3" data-lesson="javascript-3">
-  <h2>3) أول كود ليك</h2>
+  <h2 id="t-l3">3) أول كود ليك</h2>
   <p>اكتب ده بإيدك من غير نسخ. لو طلع نفس النتيجة، انت بدأت رسميًا.</p>
   <div class="file">app.js</div>
   <pre><code>const اسم = "منّة";
@@ -202,29 +202,29 @@ console.log("عمرك", عمر, "سنة");</code></pre>
 </section>
 
 <section class="block" id="l4" data-lesson="javascript-4">
-  <h2>4) الأساسيات اللي لازم تعرفها</h2>
+  <h2 id="t-l4">4) الأساسيات اللي لازم تعرفها</h2>
   <ul><li>المتغيرات: <code>const</code> و<code>let</code> (ابعد عن <code>var</code>)</li><li>الأنواع: نص، رقم، منطقي، null، undefined، كائن، مصفوفة</li><li>الشروط والحلقات بنفس شكل C</li><li>الدوال: عادية و arrow <code>(أ) =&gt; أ * 2</code></li><li>المصفوفات: <code>map</code>، <code>filter</code>، <code>reduce</code></li><li>الكائنات و JSON: <code>JSON.parse</code> و<code>JSON.stringify</code></li></ul>
 </section>
 
 <section class="block" id="l5" data-lesson="javascript-5">
-  <h2>5) المتقدم</h2>
+  <h2 id="t-l5">5) المتقدم</h2>
   <ul><li>التعامل مع الصفحة: <code>querySelector</code> و<code>addEventListener</code></li><li>الوعود و async/await و fetch للطلبات</li><li>الوحدات: <code>import</code> / <code>export</code></li><li>التخزين المحلي: localStorage و IndexedDB</li><li>أدوات البناء: Vite و npm، والاختبارات بـ Vitest</li><li>الأخطاء الشائعة: this، والنطاق، والتزامن</li></ul>
 </section>
 
 <section class="block" id="l6" data-lesson="javascript-6">
-  <h2>6) مشاريع تعملها</h2>
+  <h2 id="t-l6">6) مشاريع تعملها</h2>
   <ol><li>قائمة مهام بحفظ في المتصفح</li><li>صفحة طقس بـ fetch من API</li><li>لعبة تخمين رقم أو ذاكرة كروت</li><li>لوحة تحكم صغيرة بـ React</li></ol>
   <div class="try"><b>قاعدة:</b> مشروع واحد كامل أحسن من 5 مشاريع نص نص. اختار واحد وخلّصه وانشره.</div>
 </section>
 
 <section class="block" id="l7" data-lesson="javascript-7">
-  <h2>7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
+  <h2 id="t-l7">7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
   <ul class="checklist"><li>بتفهم event loop والفرق بين المهام المتزامنة وغير المتزامنة</li><li>بتكتب كود مقسّم modules ومش كله في ملف واحد</li><li>بتعالج الأخطاء في كل طلب شبكة، مش بتسيبها تتكسر</li><li>بتعرف تصلّح أداء صفحة بطيئة (أقل رسم، أقل طلبات)</li><li>بتستخدم TypeScript أو على الأقل JSDoc لما المشروع يكبر</li></ul>
   <div class="note"><b>وعلامة كمان:</b> لو حد أدالك مشروع مش من كورس، وقدرت تقسّمه وتنفذه لوحدك من غير ما تسأل على كل خطوة، يبقى وصلت.</div>
 </section>
 
 <section class="block" id="l8" data-lesson="javascript-8">
-  <h2>8) تمارين وتحديات</h2>
+  <h2 id="t-l8">8) تمارين وتحديات</h2>
   <p class="sub">حاول تحل بنفسك الأول، وبعدين افتح الحل وقارن. مش لازم حلك يبقى زي الحل بالحرف.</p>
   <div class="ex"><h3>تمرين 1</h3><p>اعمل دالة بترجع أكبر رقم في مصفوفة من غير Math.max.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> ابدأ بأول عنصر، ولف على الباقي وقارن.</p><details class="sol"><summary>شوف الحل</summary><pre><code>function الأكبر(أرقام) {
   let أكبر = أرقام[0];

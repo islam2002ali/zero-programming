@@ -173,7 +173,7 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l1" data-lesson="bash-1">
-  <h2>1) إيه هي، وبقت فين في السوق</h2>
+  <h2 id="t-l1">1) إيه هي، وبقت فين في السوق</h2>
   <p>لغة السيرفر. كل أمر بتكتبه في التيرمنال هو Bash أو شبيهه، ولما تجمع الأوامر في ملف بيتحول لسكربت بيشتغل لوحده.</p>
   <p><strong>بتستخدم في:</strong></p>
   <ul><li>أتمتة المهام المتكررة</li><li>إدارة سيرفرات (Linux)</li><li>تشغيل النشر والنسخ الاحتياطي</li><li>DevOps و CI</li></ul>
@@ -181,13 +181,13 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l2" data-lesson="bash-2">
-  <h2>2) تنزيلها وتشغيل أول ملف</h2>
+  <h2 id="t-l2">2) تنزيلها وتشغيل أول ملف</h2>
   <p><strong>تشغيل سكربت</strong></p><pre><code>bash script.sh</code></pre><p><strong>صلاحية تنفيذ</strong></p><pre><code>chmod +x script.sh</code></pre>
   <div class="note"><b>قاعدة:</b> اشتغل في فولدر واحد للمشروع، وسمّي الملفات بأسماء إنجليزي بدون مسافات.</div>
 </section>
 
 <section class="block" id="l3" data-lesson="bash-3">
-  <h2>3) أول كود ليك</h2>
+  <h2 id="t-l3">3) أول كود ليك</h2>
   <p>اكتب ده بإيدك من غير نسخ. لو طلع نفس النتيجة، انت بدأت رسميًا.</p>
   <div class="file">script.sh</div>
   <pre><code>#!/usr/bin/env bash
@@ -204,29 +204,29 @@ ls -la | head -5</code></pre>
 </section>
 
 <section class="block" id="l4" data-lesson="bash-4">
-  <h2>4) الأساسيات اللي لازم تعرفها</h2>
+  <h2 id="t-l4">4) الأساسيات اللي لازم تعرفها</h2>
   <ul><li>المتغيرات <code>اسم="قيمة"</code> واستخدامها <code>$اسم</code></li><li>الشروط <code>if [ ... ]</code></li><li>الحلقات for وwhile</li><li>الدوال</li><li>الأوامر المشهورة: ls، cd، cp، mv، grep، find</li><li>المدخلات والمخرجات <code>|</code> و<code>&gt;</code></li></ul>
 </section>
 
 <section class="block" id="l5" data-lesson="bash-5">
-  <h2>5) المتقدم</h2>
+  <h2 id="t-l5">5) المتقدم</h2>
   <ul><li><code>set -euo pipefail</code> والكتابة الآمنة</li><li>التعامل مع الملفات والنصوص بـ awk وsed</li><li>cron للمهام المجدولة</li><li>متغيرات البيئة والأسرار</li><li>SSH ونقل الملفات</li><li>كتابة سكربتات نشر ونسخ احتياطي</li></ul>
 </section>
 
 <section class="block" id="l6" data-lesson="bash-6">
-  <h2>6) مشاريع تعملها</h2>
+  <h2 id="t-l6">6) مشاريع تعملها</h2>
   <ol><li>سكربت نسخ احتياطي بضغط وتاريخ</li><li>سكربت بيرتّب فولدرات</li><li>سكربت نشر موقع بأمر واحد</li><li>مراقب مساحة القرص</li></ol>
   <div class="try"><b>قاعدة:</b> مشروع واحد كامل أحسن من 5 مشاريع نص نص. اختار واحد وخلّصه وانشره.</div>
 </section>
 
 <section class="block" id="l7" data-lesson="bash-7">
-  <h2>7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
+  <h2 id="t-l7">7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
   <ul class="checklist"><li>بتكتب سكربتات بتوقف عند أول خطأ (<code>set -e</code>)</li><li>بتتعامل مع المسافات في أسماء الملفات صح</li><li>بتستخدم اقتباسات بشكل سليم</li><li>بتسجّل logs وتتعامل مع الأخطاء</li><li>بتعرف تصلّح سيرفر من غير واجهة</li></ul>
   <div class="note"><b>وعلامة كمان:</b> لو حد أدالك مشروع مش من كورس، وقدرت تقسّمه وتنفذه لوحدك من غير ما تسأل على كل خطوة، يبقى وصلت.</div>
 </section>
 
 <section class="block" id="l8" data-lesson="bash-8">
-  <h2>8) تمارين وتحديات</h2>
+  <h2 id="t-l8">8) تمارين وتحديات</h2>
   <p class="sub">حاول تحل بنفسك الأول، وبعدين افتح الحل وقارن. مش لازم حلك يبقى زي الحل بالحرف.</p>
   <div class="ex"><h3>تمرين 1</h3><p>اكتب سكربت يطبع كل الملفات الأكبر من 1 ميجا في الفولدر الحالي.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> find مع -size.</p><details class="sol"><summary>شوف الحل</summary><pre><code>#!/usr/bin/env bash
 find . -maxdepth 1 -type f -size +1M -printf "%s\t%p\n" | sort -nr</code></pre></details></div><div class="ex"><h3>تمرين 2</h3><p>سكربت يعمل نسخة احتياطية مضغوطة باسم فيه التاريخ.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> date +%F و tar.</p><details class="sol"><summary>شوف الحل</summary><pre><code>#!/usr/bin/env bash

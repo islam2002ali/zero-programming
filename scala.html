@@ -173,7 +173,7 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l1" data-lesson="scala-1">
-  <h2>1) إيه هي، وبقت فين في السوق</h2>
+  <h2 id="t-l1">1) إيه هي، وبقت فين في السوق</h2>
   <p>لغة على JVM بتدمج الكائنات مع البرمجة الوظيفية. بتستخدم في معالجة البيانات الضخمة (Spark) والأنظمة الموزعة.</p>
   <p><strong>بتستخدم في:</strong></p>
   <ul><li>معالجة بيانات ضخمة بـ Apache Spark</li><li>أنظمة موزعة (Kafka)</li><li>خدمات ويب وظيفية</li><li>تحليلات بيانات</li></ul>
@@ -181,13 +181,13 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l2" data-lesson="scala-2">
-  <h2>2) تنزيلها وتشغيل أول ملف</h2>
+  <h2 id="t-l2">2) تنزيلها وتشغيل أول ملف</h2>
   <p><strong>تشغيل</strong></p><pre><code>scala first.scala</code></pre><p><strong>مشروع</strong></p><pre><code>sbt new scala/hello-world</code></pre>
   <div class="note"><b>قاعدة:</b> اشتغل في فولدر واحد للمشروع، وسمّي الملفات بأسماء إنجليزي بدون مسافات.</div>
 </section>
 
 <section class="block" id="l3" data-lesson="scala-3">
-  <h2>3) أول كود ليك</h2>
+  <h2 id="t-l3">3) أول كود ليك</h2>
   <p>اكتب ده بإيدك من غير نسخ. لو طلع نفس النتيجة، انت بدأت رسميًا.</p>
   <div class="file">first.scala</div>
   <pre><code>val اسم = "منّة"
@@ -201,29 +201,29 @@ for (i &lt;- 1 to 3) {
 </section>
 
 <section class="block" id="l4" data-lesson="scala-4">
-  <h2>4) الأساسيات اللي لازم تعرفها</h2>
+  <h2 id="t-l4">4) الأساسيات اللي لازم تعرفها</h2>
   <ul><li><code>val</code> و<code>var</code></li><li>الأنواع والاستنتاج القوي</li><li>الشروط والحلقات</li><li>الدوال و<code>def</code></li><li>case classes</li><li>القوائم والـ collections</li></ul>
 </section>
 
 <section class="block" id="l5" data-lesson="scala-5">
-  <h2>5) المتقدم</h2>
+  <h2 id="t-l5">5) المتقدم</h2>
   <ul><li>البرمجة الوظيفية: map/filter/reduce</li><li>Pattern matching</li><li>Implicits وgiven</li><li>Akka أو ZIO للأنظمة الموزعة</li><li>Spark و DataFrames</li><li>الاختبارات بـ ScalaTest</li></ul>
 </section>
 
 <section class="block" id="l6" data-lesson="scala-6">
-  <h2>6) مشاريع تعملها</h2>
+  <h2 id="t-l6">6) مشاريع تعملها</h2>
   <ol><li>تحليل ملف بيانات كبير بـ Spark</li><li>API صغير بـ http4s</li><li>أداة تقارير على بيانات حقيقية</li><li>مشروع بيانات مع Python</li></ol>
   <div class="try"><b>قاعدة:</b> مشروع واحد كامل أحسن من 5 مشاريع نص نص. اختار واحد وخلّصه وانشره.</div>
 </section>
 
 <section class="block" id="l7" data-lesson="scala-7">
-  <h2>7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
+  <h2 id="t-l7">7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
   <ul class="checklist"><li>بتفكّر وظيفيًا مش بس imperative</li><li>بتستخدم pattern matching طبيعي</li><li>بتفهم الـ collections والأداء</li><li>بتعرف تشتغل على Spark بثبات</li><li>بتكتب اختبارات وبتتعامل مع الأخطاء بـ Either/Try</li></ul>
   <div class="note"><b>وعلامة كمان:</b> لو حد أدالك مشروع مش من كورس، وقدرت تقسّمه وتنفذه لوحدك من غير ما تسأل على كل خطوة، يبقى وصلت.</div>
 </section>
 
 <section class="block" id="l8" data-lesson="scala-8">
-  <h2>8) تمارين وتحديات</h2>
+  <h2 id="t-l8">8) تمارين وتحديات</h2>
   <p class="sub">حاول تحل بنفسك الأول، وبعدين افتح الحل وقارن. مش لازم حلك يبقى زي الحل بالحرف.</p>
   <div class="ex"><h3>تمرين 1</h3><p>اطبع الأرقام من 1 لـ 10، والزوجي بس، بأسلوب وظيفي.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> filter على range.</p><details class="sol"><summary>شوف الحل</summary><pre><code>(2 to 10 by 2).foreach(println)</code></pre></details></div><div class="ex"><h3>تمرين 2</h3><p>اعمل دالة بترجع متوسط قائمة أرقام.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> sum / size.</p><details class="sol"><summary>شوف الحل</summary><pre><code>def متوسط(أرقام: Seq[Double]): Double = أرقام.sum / أرقام.size
 

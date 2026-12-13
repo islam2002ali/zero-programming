@@ -173,7 +173,7 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l1" data-lesson="typescript-1">
-  <h2>1) إيه هي، وبقت فين في السوق</h2>
+  <h2 id="t-l1">1) إيه هي، وبقت فين في السوق</h2>
   <p>JavaScript مضاف عليها نظام أنواع. بتكتب نفس الكود بس المتغيرات والدوال ليها أنواع، والمحرر بيمسك الغلط قبل ما تشغّل. أغلب مشاريع الواجهات الكبيرة اليومين دول TypeScript.</p>
   <p><strong>بتستخدم في:</strong></p>
   <ul><li>مشاريع واجهات كبيرة بـ React أو Angular</li><li>باك إند منظم بـ NestJS</li><li>مكتبات بتتشارك بين فرق</li><li>أدوات وCLI مكتوبة بـ Node</li></ul>
@@ -181,13 +181,13 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l2" data-lesson="typescript-2">
-  <h2>2) تنزيلها وتشغيل أول ملف</h2>
+  <h2 id="t-l2">2) تنزيلها وتشغيل أول ملف</h2>
   <p><strong>تثبيت</strong></p><pre><code>npm install -D typescript</code></pre><p><strong>ملف إعدادات</strong></p><pre><code>npx tsc --init</code></pre><p><strong>ترجمة</strong></p><pre><code>npx tsc</code></pre>
   <div class="note"><b>قاعدة:</b> اشتغل في فولدر واحد للمشروع، وسمّي الملفات بأسماء إنجليزي بدون مسافات.</div>
 </section>
 
 <section class="block" id="l3" data-lesson="typescript-3">
-  <h2>3) أول كود ليك</h2>
+  <h2 id="t-l3">3) أول كود ليك</h2>
   <p>اكتب ده بإيدك من غير نسخ. لو طلع نفس النتيجة، انت بدأت رسميًا.</p>
   <div class="file">hello.ts</div>
   <pre><code>type طالب = { اسم: string; عمر: number };
@@ -202,29 +202,29 @@ console.log(رحّب(طالب1));</code></pre>
 </section>
 
 <section class="block" id="l4" data-lesson="typescript-4">
-  <h2>4) الأساسيات اللي لازم تعرفها</h2>
+  <h2 id="t-l4">4) الأساسيات اللي لازم تعرفها</h2>
   <ul><li>الأنواع الأساسية: <code>string</code>، <code>number</code>، <code>boolean</code></li><li>الأنواع المركبة: <code>type</code> و<code>interface</code></li><li>المصفوفات والكائنات typed: <code>string[]</code></li><li>الدوال: نوع الباراميتر ونوع الإرجاع</li><li>الاتحاد: <code>string | null</code></li><li>الاستنتاج: مش لازم تكتب النوع في كل سطر، المحرر بيستنتجه</li></ul>
 </section>
 
 <section class="block" id="l5" data-lesson="typescript-5">
-  <h2>5) المتقدم</h2>
+  <h2 id="t-l5">5) المتقدم</h2>
   <ul><li>Generics: دوال وأنواع بتشتغل مع أي نوع</li><li>Narrowing و type guards</li><li>Utility types: Partial و Pick و Omit</li><li>tsconfig: strict mode و module resolution</li><li>دمجها مع React: أنواع الـ props والحالة</li><li>الاختبارات والأنواع: Vitest + types</li></ul>
 </section>
 
 <section class="block" id="l6" data-lesson="typescript-6">
-  <h2>6) مشاريع تعملها</h2>
+  <h2 id="t-l6">6) مشاريع تعملها</h2>
   <ol><li>تحويل مشروع JavaScript قديم لـ TypeScript</li><li>مكتبة دوال صغيرة منشورة بأنواعها</li><li>API بـ Express مكتوب TypeScript</li><li>موديل بيانات لتطبيق حقيقي (مستخدمين وطلبات)</li></ol>
   <div class="try"><b>قاعدة:</b> مشروع واحد كامل أحسن من 5 مشاريع نص نص. اختار واحد وخلّصه وانشره.</div>
 </section>
 
 <section class="block" id="l7" data-lesson="typescript-7">
-  <h2>7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
+  <h2 id="t-l7">7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
   <ul class="checklist"><li>بتصمّم الأنواع قبل الكود، فالغلط بيظهر في المحرر</li><li>بتستخدم strict ومش بتلف حوالين الأنواع بـ any</li><li>بتعرف تكتب generics لما تحتاجها بس</li><li>بتفهم الفرق بين النوع في وقت الترجمة والتحقق في وقت التشغيل</li><li>بتكتب أنواع لبيانات الـ API وبتتحقق منها فعلًا</li></ul>
   <div class="note"><b>وعلامة كمان:</b> لو حد أدالك مشروع مش من كورس، وقدرت تقسّمه وتنفذه لوحدك من غير ما تسأل على كل خطوة، يبقى وصلت.</div>
 </section>
 
 <section class="block" id="l8" data-lesson="typescript-8">
-  <h2>8) تمارين وتحديات</h2>
+  <h2 id="t-l8">8) تمارين وتحديات</h2>
   <p class="sub">حاول تحل بنفسك الأول، وبعدين افتح الحل وقارن. مش لازم حلك يبقى زي الحل بالحرف.</p>
   <div class="ex"><h3>تمرين 1</h3><p>اكتب interface لكتاب (عنوان، مؤلف، سنة) ودالة بتاخد مصفوفة كتب وبترجع أقدم كتاب.</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> interface + reduce أو حلقة مع مقارنة السنة.</p><details class="sol"><summary>شوف الحل</summary><pre><code>interface كتاب {
   عنوان: string;

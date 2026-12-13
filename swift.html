@@ -173,7 +173,7 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l1" data-lesson="swift-1">
-  <h2>1) إيه هي، وبقت فين في السوق</h2>
+  <h2 id="t-l1">1) إيه هي، وبقت فين في السوق</h2>
   <p>لغة أبل الرسمية لتطبيقات iOS وiPad وMac. حديثة وسريعة وآمنة، وواجهتها SwiftUI بتخلي بناء الشاشات أسرع.</p>
   <p><strong>بتستخدم في:</strong></p>
   <ul><li>تطبيقات آيفون وآيباد</li><li>تطبيقات ماك</li><li>تطبيقات الساعة والتلفزيون</li><li>خدمات سيرفر بـ Vapor</li></ul>
@@ -181,13 +181,13 @@ html[data-theme="dark"] .copybtn{background:#1d2740;border-color:#2b3a58}
 </section>
 
 <section class="block" id="l2" data-lesson="swift-2">
-  <h2>2) تنزيلها وتشغيل أول ملف</h2>
+  <h2 id="t-l2">2) تنزيلها وتشغيل أول ملف</h2>
   <p><strong>تشغيل</strong></p><pre><code>swift first.swift</code></pre><p><strong>مشروع Xcode</strong></p><pre><code>File > New > Project</code></pre>
   <div class="note"><b>قاعدة:</b> اشتغل في فولدر واحد للمشروع، وسمّي الملفات بأسماء إنجليزي بدون مسافات.</div>
 </section>
 
 <section class="block" id="l3" data-lesson="swift-3">
-  <h2>3) أول كود ليك</h2>
+  <h2 id="t-l3">3) أول كود ليك</h2>
   <p>اكتب ده بإيدك من غير نسخ. لو طلع نفس النتيجة، انت بدأت رسميًا.</p>
   <div class="file">first.swift</div>
   <pre><code>import Foundation
@@ -203,29 +203,29 @@ for i in 1...3 {
 </section>
 
 <section class="block" id="l4" data-lesson="swift-4">
-  <h2>4) الأساسيات اللي لازم تعرفها</h2>
+  <h2 id="t-l4">4) الأساسيات اللي لازم تعرفها</h2>
   <ul><li><code>let</code> ثابت و<code>var</code> متغير</li><li>الأنواع والاستنتاج القوي</li><li>الشروط والحلقات</li><li>الدوال والـ closures</li><li>المصفوفات والقواميس</li><li>Optionals و<code>if let</code></li></ul>
 </section>
 
 <section class="block" id="l5" data-lesson="swift-5">
-  <h2>5) المتقدم</h2>
+  <h2 id="t-l5">5) المتقدم</h2>
   <ul><li>Structs و classes و protocols</li><li>SwiftUI: views و state</li><li>التعامل مع الشبكة بـ async/await</li><li>Core Data للتخزين</li><li>إدارة الحزم بـ Swift Package Manager</li><li>الاختبارات بـ XCTest</li></ul>
 </section>
 
 <section class="block" id="l6" data-lesson="swift-6">
-  <h2>6) مشاريع تعملها</h2>
+  <h2 id="t-l6">6) مشاريع تعملها</h2>
   <ol><li>تطبيق قائمة مهام</li><li>تطبيق طقس بـ API</li><li>تطبيق مفكرة بصور</li><li>لعبة بسيطة بـ SpriteKit</li></ol>
   <div class="try"><b>قاعدة:</b> مشروع واحد كامل أحسن من 5 مشاريع نص نص. اختار واحد وخلّصه وانشره.</div>
 </section>
 
 <section class="block" id="l7" data-lesson="swift-7">
-  <h2>7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
+  <h2 id="t-l7">7) إزاي تعرف إنك وصلت مستوى احترافي</h2>
   <ul class="checklist"><li>بتفهم Optionals وتتعامل معاها بأمان</li><li>بتستخدم protocols للفصل والاختبار</li><li>بتعرف تدير حالة الواجهة في SwiftUI</li><li>بتختبر على أجهزة حقيقية مش المحاكي بس</li><li>بتنشر تطبيق على App Store وتعدّي المراجعة</li></ul>
   <div class="note"><b>وعلامة كمان:</b> لو حد أدالك مشروع مش من كورس، وقدرت تقسّمه وتنفذه لوحدك من غير ما تسأل على كل خطوة، يبقى وصلت.</div>
 </section>
 
 <section class="block" id="l8" data-lesson="swift-8">
-  <h2>8) تمارين وتحديات</h2>
+  <h2 id="t-l8">8) تمارين وتحديات</h2>
   <p class="sub">حاول تحل بنفسك الأول، وبعدين افتح الحل وقارن. مش لازم حلك يبقى زي الحل بالحرف.</p>
   <div class="ex"><h3>تمرين 1</h3><p>اطبع الأرقام من 1 لـ 10، ولو الرقم يقبل القسمة على 3 اطبع "ثلاثة".</p><p style="font-size:15px;color:#5b6577"><b>تلميح:</b> for مع if.</p><details class="sol"><summary>شوف الحل</summary><pre><code>for i in 1...10 {
     if i % 3 == 0 { print("ثلاثة") } else { print(i) }
